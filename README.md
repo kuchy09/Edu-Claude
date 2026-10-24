@@ -1,11 +1,25 @@
-<div align="center">
+# Edu AI (Sage)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+AI-powered study app for Kenyan students (KCSE / CBC curriculum).
 
-  <h1>Built with AI Studio</h2>
+| Path | What |
+| --- | --- |
+| `mobile/` | Flutter app (sign-in + streaming AI tutor chat) |
+| `supabase/` | Postgres migrations and Edge Functions (`ai-tutor`) |
+| `src/`, `server.ts`, `api/` | Legacy React/Express web prototype (reference only, to be retired) |
+| `docs/` | Design notes |
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Run the mobile app
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+cd mobile
+flutter create --project-name eduai --org <your.reverse.domain> --platforms=android,ios .   # once: generates android/ and ios/
+flutter pub get
+flutter run \
+  --dart-define=SUPABASE_URL=https://YOUR_REF.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
+```
 
-</div>
+## Deploy the backend
+
+See [FLUTTER_INTEGRATION.md](FLUTTER_INTEGRATION.md).
