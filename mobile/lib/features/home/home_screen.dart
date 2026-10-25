@@ -47,7 +47,8 @@ class HomeScreen extends ConsumerWidget {
 
     Future<void> refresh() async {
       try {
-        await ref.refresh(homeProvider.future);
+        ref.invalidate(homeProvider);
+        await ref.read(homeProvider.future);
       } catch (_) {
         // The error state is shown by the provider; nothing more to do here.
       }
