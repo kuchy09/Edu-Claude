@@ -1,0 +1,10 @@
+[
+  {
+    "corsRuleName": "eduai-web",
+    "allowedOrigins": ["https://REPLACE-WITH-YOUR-VERCEL-DOMAIN"],
+    "allowedOperations": ["s3_get", "s3_put", "s3_head"],
+    "allowedHeaders": ["*"],
+    "exposeHeaders": ["ETag"],
+    "maxAgeSeconds": 3600
+  }
+]
