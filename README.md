@@ -20,6 +20,17 @@ flutter run \
   --dart-define=SUPABASE_ANON_KEY=YOUR_ANON_KEY
 ```
 
+## What the app does today
+
+- **Home**: greeting, today's reading goal (editable) with a 7-day strip and streak, tutor allowance, continue-reading and recommended shelves.
+- **Tutor**: streaming AI chat, per subject.
+- Sign-in / sign-up.
+
+## Database
+
+`supabase db push` applies everything in `supabase/migrations/`. After it, check the row-level security rules with
+`psql -v ON_ERROR_STOP=1 -f supabase/tests/rls_hardening_test.sql` against a scratch database.
+
 ## Deploy the backend
 
 See [FLUTTER_INTEGRATION.md](FLUTTER_INTEGRATION.md).
