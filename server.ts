@@ -5,6 +5,7 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import Anthropic from "@anthropic-ai/sdk";
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { resolveInside, sanitizeStorageKey } from "./server/storageKey";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import PDFDocument from "pdfkit";
 import { generateKLBPhysicsPdf } from "./server/klbPhysicsPdf";
@@ -576,10 +577,16 @@ const handleDirectUpload = async (req: express.Request, res: express.Response) =
     const contentType = headerContentType.split(';')[0] || getMimeType(filename);
     
     const sanitizedFilename = filename.replace(/[^a-zA-Z0-9.\-_]/g, '_');
-    const key = customKey || `${prefix}/${Date.now()}-${sanitizedFilename}`;
+    const key = sanitizeStorageKey(customKey || `${prefix}/${Date.now()}-${sanitizedFilename}`);
+    if (!key) {
+      return res.status(400).json({ error: "Invalid storage key" });
+    }
 
     // 1. Always store to local persistent disk for guaranteed instant access
-    const localFilePath = path.join(UPLOADS_DIR, key);
+    const localFilePath = resolveInside(UPLOADS_DIR, key);
+    if (!localFilePath) {
+      return res.status(400).json({ error: "Invalid storage key" });
+    }
     const localDir = path.dirname(localFilePath);
     if (!fs.existsSync(localDir)) {
       fs.mkdirSync(localDir, { recursive: true });
@@ -636,7 +643,11 @@ app.post("/api/presigned-url", async (req, res) => {
       return res.status(400).json({ error: "filename and fileType are required" });
     }
 
-    const key = `${prefix}/${Date.now()}-${filename.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
+    const key = sanitizeStorageKey(`${prefix}/${Date.now()}-${String(filename).replace(/[^a-zA-Z0-9.\-_]/g, '_')}`);
+    const downloadKey = operation === 'download' ? sanitizeStorageKey(filename) : null;
+    if (!key || (operation === 'download' && !downloadKey)) {
+      return res.status(400).json({ error: "Invalid storage key" });
+    }
 
     const s3 = getS3Client();
     if (!s3 || !B2_BUCKET_NAME) {
@@ -652,7 +663,7 @@ app.post("/api/presigned-url", async (req, res) => {
       if (operation === 'download') {
         command = new GetObjectCommand({
           Bucket: B2_BUCKET_NAME,
-          Key: filename,
+          Key: downloadKey!,
         });
       } else {
         command = new PutObjectCommand({
@@ -684,8 +695,12 @@ app.get("/api/download", async (req, res) => {
     return res.status(400).send("Key is required");
   }
 
-  const filename = key.split('/').pop() || 'download';
-  const localFilePath = path.join(UPLOADS_DIR, key);
+  const safeKey = sanitizeStorageKey(key);
+  const localFilePath = safeKey ? resolveInside(UPLOADS_DIR, safeKey) : null;
+  if (!safeKey || !localFilePath) {
+    return res.status(400).send("Invalid key");
+  }
+  const filename = safeKey.split('/').pop() || 'download';
 
   // 1. Check local persistent storage first
   if (fs.existsSync(localFilePath)) {
@@ -712,7 +727,7 @@ app.get("/api/download", async (req, res) => {
     try {
       const command = new GetObjectCommand({
         Bucket: B2_BUCKET_NAME,
-        Key: key,
+        Key: safeKey,
       });
 
       const response = await s3.send(command);
@@ -754,7 +769,7 @@ app.get("/api/download", async (req, res) => {
         }
       }
     } catch (error: any) {
-      console.warn(`[Storage] Remote B2 fetch for ${key} notice:`, error.message || error);
+      console.warn(`[Storage] Remote B2 fetch for ${safeKey} notice:`, error.message || error);
     }
   }
 
@@ -764,12 +779,12 @@ app.get("/api/download", async (req, res) => {
     }
 
     // 3. Graceful fallback for study documents / syllabus materials
-    const title = getTitleFromKey(key);
+    const title = getTitleFromKey(safeKey);
     res.setHeader('Content-Type', 'application/pdf');
     const downloadFilename = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
     res.setHeader('Content-Disposition', `inline; filename="${downloadFilename}"`);
 
-    if (isKLBPhysicsBook(key) || isKLBPhysicsBook(title)) {
+    if (isKLBPhysicsBook(safeKey) || isKLBPhysicsBook(title)) {
       try {
         const pdfBuffer = await generateKLBPhysicsPdf();
         return res.send(pdfBuffer);
