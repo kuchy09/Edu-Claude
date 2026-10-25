@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `src/`, `server.ts`, `api/`, `package.json`, `vercel.json` (legacy web app) | `CI / web` | **Vercel** | Vercel's GitHub integration: preview per pull request, production on merge to `main` |
 | `supabase/migrations/**` | `CI / database` | **Supabase** database | `deploy-supabase.yml` runs `supabase db push` after merge (manual approval) |
-| `supabase/functions/**` | `CI / edge-functions` | **Supabase** Edge Functions | `deploy-supabase.yml` runs `supabase functions deploy` |
+| `supabase/functions/**` (`ai-tutor`, `learning-path`, `storage-presign`) | `CI / edge-functions` | **Supabase** Edge Functions | `deploy-supabase.yml` runs `supabase functions deploy` for each |
 | `mobile/` (Flutter) | `CI / mobile` | nowhere yet | App-store releases are a separate step (see the end) |
 | Bucket settings (`infra/b2/`) | – | **Backblaze B2** | Applied by hand with `scripts/b2-apply-cors.sh` |
 
@@ -43,6 +43,7 @@ Set the Edge Function secrets once (they never live in GitHub):
 
 ```bash
 supabase secrets set GEMINI_API_KEY=... ANTHROPIC_API_KEY=... DEFAULT_PROVIDER=gemini
+supabase secrets set B2_ACCESS_KEY_ID=... B2_SECRET_ACCESS_KEY=... B2_BUCKET_NAME=... B2_REGION=us-west-004
 ```
 
 If the gateway answers 401 for valid users after deploying (it can happen with newer JWT signing keys), redeploy with `--no-verify-jwt`: the function checks the user itself.
@@ -68,7 +69,7 @@ If the gateway answers 401 for valid users after deploying (it can happen with n
 | Supabase URL + **anon/publishable** key | – | automatic | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (and the `NEXT_PUBLIC_` names `src/lib/supabase.ts` accepts) | `--dart-define` |
 | Supabase **service-role** key | never | automatic | never | never |
 | `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | – | yes (the tutor) | yes (legacy `/api/chat` only; remove when retired) | never |
-| `B2_ACCESS_KEY_ID`, `B2_SECRET_ACCESS_KEY`, `B2_BUCKET_NAME`, `B2_ENDPOINT`, `B2_REGION` | – | later (presign function) | yes (legacy uploads) | never |
+| `B2_ACCESS_KEY_ID`, `B2_SECRET_ACCESS_KEY`, `B2_BUCKET_NAME`, `B2_REGION` (`B2_ENDPOINT` optional) | – | yes (`storage-presign`) | yes (legacy uploads, until retired) | never |
 
 ## Rolling back
 - **Vercel**: Deployments → pick the previous good one → *Promote to Production* (instant).
@@ -76,5 +77,5 @@ If the gateway answers 401 for valid users after deploying (it can happen with n
 - **Database**: migrations are forward-only. Fix mistakes with a new migration, or restore from the backup taken before the change.
 
 ## Known gaps
-- The legacy Express API (`/api/chat`, `/api/upload*`, `/api/presigned-url`) is **still unauthenticated**. This repo now validates storage keys, but anyone can still call chat and upload to B2 without signing in. Replace it with Supabase Edge Functions that check the user's login, then remove `server.ts` and `api/`.
+- The legacy Express API (`/api/chat`, `/api/learning-path`, `/api/upload*`, `/api/presigned-url`, `/api/download`) is **still unauthenticated** on Vercel. Login-protected replacements now exist as Edge Functions (`ai-tutor`, `learning-path`, `storage-presign`). Once the clients use them, delete `server.ts` and `api/`. Until then, anyone can call the legacy chat and upload routes without signing in.
 - The mobile app has no release pipeline. Once `android/` and `ios/` exist (`flutter create`), add a workflow that builds a signed app bundle for Google Play (and TestFlight for iOS).

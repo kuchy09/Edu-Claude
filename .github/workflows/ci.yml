@@ -35,9 +35,14 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Test ai-tutor
-        working-directory: supabase/functions/ai-tutor
-        run: deno test --allow-env --allow-net
+      - name: Test every function
+        working-directory: supabase/functions
+        run: |
+          for fn in ai-tutor learning-path storage-presign; do
+            echo "::group::$fn"
+            (cd "$fn" && deno test --allow-env --allow-net --allow-sys)
+            echo "::endgroup::"
+          done
 
   database:
     name: Database (migrations + security tests)
