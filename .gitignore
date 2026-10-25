@@ -6,5 +6,5 @@ coverage/
 .env*
 !.env.example
 uploads/
-supabase/functions/ai-tutor/deno.lock
+supabase/functions/*/deno.lock
 dist/
