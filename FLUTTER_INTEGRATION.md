@@ -68,3 +68,25 @@ The app lives in `mobile/`. Key files:
 - `lib/app.dart` — go_router with sign-in redirect
 
 Setup is in the [README](README.md). Known gap: the tutor answers with LaTeX (`$$...$$`); `flutter_markdown` shows it as plain text until a math renderer (for example `flutter_math_fork`) is added.
+
+## 4. Other Edge Functions
+
+All three functions need `Authorization: Bearer <user access token>` and return `{"error": "..."}` with 401 (not signed in), 400/413 (bad input), 429 (monthly AI allowance used) or 503 (try again).
+
+### `learning-path` (POST)
+
+Request (all optional text): `{"userStyle": "...", "readingHabits": "...", "currentProgress": "..."}`.
+Response: `{"steps": [{"title": "...", "status": "completed|current|upcoming", "duration": "2 weeks"}]}` (1 to 6 steps).
+If the model gives nothing usable you get a 503 with a message; there is deliberately no made-up fallback plan. Each call counts against the same monthly AI allowance as the tutor.
+
+### `storage-presign` (POST)
+
+Files go straight between the app and Backblaze B2; the function only hands out short-lived (10 minute) signed URLs and never sees the file.
+
+Upload: `{"action":"upload","kind":"avatar|cover|document","filename":"me.png","contentType":"image/png","size":12345}`
+returns `{"key", "url", "method":"PUT", "headers":{"Content-Type":..., "Content-Length":...}, "expiresIn":600}`.
+The app must `PUT` the file to `url` with exactly those headers and exactly that many bytes. Store `key` (for example in `profiles.avatar_url`).
+Limits: avatar 2 MB and cover 5 MB (JPEG, PNG or WebP); document 100 MB (PDF, EPUB or plain text).
+
+Download: `{"action":"download","key":"users/<your id>/avatar/..."}` returns `{"key","url","expiresIn":600}`.
+You can read your own files (`users/<your id>/...`) and the shared read-only `catalog/` folder. Files uploaded through the old Express API (`uploads/...`) are not reachable here; move them under `catalog/` or `users/<id>/` in the bucket first.

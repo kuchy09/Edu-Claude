@@ -46,5 +46,8 @@ jobs:
       - name: Apply migrations
         run: supabase db push
 
-      - name: Deploy ai-tutor
-        run: supabase functions deploy ai-tutor --project-ref "$SUPABASE_PROJECT_ID"
+      - name: Deploy Edge Functions
+        run: |
+          for fn in ai-tutor learning-path storage-presign; do
+            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_ID"
+          done
