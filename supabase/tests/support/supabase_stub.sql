@@ -24,8 +24,15 @@ create function auth.role() returns text language sql stable as
 drop publication if exists supabase_realtime;
 create publication supabase_realtime;
 
-create extension if not exists "uuid-ossp";
-create extension if not exists pg_trgm;
+-- Hosted Supabase keeps extensions in their own schema, which is on the search_path.
+create schema if not exists extensions;
+create extension if not exists "uuid-ossp" with schema extensions;
+create extension if not exists pg_trgm with schema extensions;
+create extension if not exists vector with schema extensions;
+do $$ begin
+  execute format('alter database %I set search_path to "$user", public, extensions', current_database());
+end $$;
+grant usage on schema extensions to anon, authenticated, service_role;
 
 grant usage on schema public, auth to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;

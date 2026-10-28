@@ -27,6 +27,10 @@ Backblaze B2 is storage, not a place code is deployed. GitHub never pushes code 
 - **Variables**: `SUPABASE_PROJECT_ID` (the project ref). Set `SUPABASE_DEPLOY_ENABLED=true` **only after** the Supabase baseline below is done.
 
 ### Supabase
+**Project `Edu-Claude`** (ref `cufdxbqhmqbvdethodyb`, org Edu AI Org, eu-west-1) is already set up: all migrations in `supabase/migrations/` are applied and recorded in its history under the same version numbers as the files, and the three Edge Functions (`ai-tutor`, `learning-path`, `storage-presign`) are deployed. So there is nothing to baseline for this project; set the GitHub variable `SUPABASE_PROJECT_ID=cufdxbqhmqbvdethodyb` and `SUPABASE_DEPLOY_ENABLED=true` once the secrets below exist. The Edge Functions' own secrets (AI and Backblaze keys) are not stored anywhere in git and must be set with `supabase secrets set` (or in the dashboard under Edge Functions → Secrets). Functions are deployed with `verify_jwt` off because each one checks the user's login itself.
+
+The baseline procedure below is only for a project whose database was built by hand.
+
 Your project's database was probably created through the SQL editor, so the CLI doesn't know which migrations already ran. Running `db push` without telling it would try to re-run all of them. Baseline once, ideally on a staging project first:
 
 ```bash
