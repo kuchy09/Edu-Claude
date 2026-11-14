@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { DEMO_ALLOWED, resolveAuthGate } from './lib/authGate';
 import { motion, AnimatePresence } from 'motion/react';
 import { supabase, clearStaleSupabaseTokens } from './lib/supabase';
 import { Auth } from './components/Auth';
@@ -63,17 +64,8 @@ const VALID_VIEWS: Set<ViewState> = new Set([
 export default function App() {
   const [session, setSession] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingSeconds, setLoadingSeconds] = useState(0);
-  const [isGuest, setIsGuest] = useState<boolean>(() => {
-    try {
-      const local = safeStorage.getItem('edu_ai_guest_mode');
-      if (local !== null) return local === 'true';
-      const sessionVal = safeSessionStorage.getItem('edu_ai_guest_mode');
-      if (sessionVal !== null) return sessionVal === 'true';
-    } catch (_) {}
-    return true; // Default to instant guest access so the app always loads immediately
-  });
 
   // System Health & Diagnostics State
   const [systemHealth, setSystemHealth] = useState<SystemHealth>({
@@ -320,9 +312,6 @@ export default function App() {
       safeSessionStorage.removeItem('edu_ai_current_view');
       setActiveBook(null);
       setCurrentView('dashboard');
-      setIsGuest(true);
-      safeStorage.setItem('edu_ai_guest_mode', 'true');
-      safeSessionStorage.setItem('edu_ai_guest_mode', 'true');
       setLoading(false);
 
       if (mode === 'full') {
@@ -345,7 +334,6 @@ export default function App() {
     } catch (err: any) {
       console.warn('Recovery error caught:', err);
       setLoading(false);
-      setIsGuest(true);
     }
   }, [checkSystemHealth]);
 
@@ -397,9 +385,8 @@ export default function App() {
 
     // 5. Strict Watchdog Timer: Guarantees loading state never stays stuck beyond 2.8s
     const watchdogTimer = setTimeout(() => {
+      // Never leave the visitor on the spinner; without a session they land on sign-in.
       setLoading(false);
-      setIsGuest(true);
-      safeStorage.setItem('edu_ai_guest_mode', 'true');
     }, 2800);
 
     return () => {
@@ -411,9 +398,16 @@ export default function App() {
   }, [checkSystemHealth]);
 
   useEffect(() => {
+    try {
+      safeStorage.removeItem('edu_ai_guest_mode');
+      safeSessionStorage.removeItem('edu_ai_guest_mode');
+    } catch (_) {}
+  }, []);
+
+  useEffect(() => {
     if (!supabase) {
       try {
-        const storedDemo = safeStorage.getItem('edu_demo_user');
+        const storedDemo = DEMO_ALLOWED ? safeStorage.getItem('edu_demo_user') : null;
         if (storedDemo) {
           const parsed = JSON.parse(storedDemo);
           if (parsed?.user) {
@@ -700,12 +694,6 @@ export default function App() {
     setBookmarks(prev => [bookmark, ...prev]);
   };
 
-  const handleContinueAsGuest = useCallback(() => {
-    setIsGuest(true);
-    safeStorage.setItem('edu_ai_guest_mode', 'true');
-    safeSessionStorage.setItem('edu_ai_guest_mode', 'true');
-  }, []);
-
   const handleSignOut = useCallback(async () => {
     if (supabase) {
       try {
@@ -719,8 +707,6 @@ export default function App() {
     try {
       safeStorage.removeItem('edu_ai_guest_mode');
       safeSessionStorage.removeItem('edu_ai_guest_mode');
-      safeStorage.setItem('edu_ai_guest_mode', 'false');
-      safeSessionStorage.setItem('edu_ai_guest_mode', 'false');
       safeStorage.removeItem('edu_search_prefill');
       safeStorage.removeItem('edu_demo_user');
     } catch (_) {}
@@ -729,7 +715,6 @@ export default function App() {
     setProfile(null);
     setBookmarks([]);
     setActiveBook(null);
-    setIsGuest(false);
     setCurrentView('dashboard');
   }, []);
 
@@ -798,20 +783,7 @@ export default function App() {
           </div>
 
           {/* Interactive Recovery Action Panel */}
-          <div className="pt-2 grid grid-cols-3 gap-2">
-            <button
-              onClick={() => {
-                setLoading(false);
-                setIsGuest(true);
-                safeStorage.setItem('edu_ai_guest_mode', 'true');
-                safeSessionStorage.setItem('edu_ai_guest_mode', 'true');
-              }}
-              className="py-2.5 px-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-semibold text-xs transition-all shadow-md shadow-brand-600/30 flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 text-center"
-            >
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">Launch Guest</span>
-            </button>
-
+          <div className="pt-2 grid grid-cols-2 gap-2">
             <button
               onClick={() => handleEmergencyRecovery('soft')}
               className="py-2.5 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
@@ -832,18 +804,34 @@ export default function App() {
     );
   }
 
-  // Display authentication if user is not signed in and has not chosen guest mode
-  if (!session && !isGuest) {
+  // Who may see what is decided in one place (src/lib/authGate.ts): signed-out visitors
+  // only get the sign-in / sign-up screen. There is no guest mode.
+  const gate = resolveAuthGate({
+    loading,
+    hasSession: Boolean(session?.user),
+    supabaseConfigured: Boolean(supabase),
+    allowDemo: DEMO_ALLOWED,
+  });
+
+  if (gate === 'not-configured') {
     return (
-      <Auth 
-        onContinueAsGuest={handleContinueAsGuest} 
+      <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6 font-sans">
+        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center space-y-3">
+          <h1 className="text-xl font-bold">Edu AI is not available right now</h1>
+          <p className="text-sm text-slate-400 leading-relaxed">
+            This site is missing its connection to the database, so sign-in is turned off.
+            Please try again later.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (gate === 'sign-in') {
+    return (
+      <Auth
         onLoginSuccess={(newSession) => {
           setSession(newSession);
-          setIsGuest(false);
-          try {
-            safeStorage.setItem('edu_ai_guest_mode', 'false');
-            safeSessionStorage.setItem('edu_ai_guest_mode', 'false');
-          } catch (_) {}
           if (newSession?.user) {
             setProfile({
               id: newSession.user.id,
@@ -900,7 +888,6 @@ export default function App() {
               isOpen={isSidebarOpen}
               onClose={() => setIsSidebarOpen(false)}
               user={session?.user}
-              isGuest={isGuest}
               onSignOut={handleSignOut}
             />
             
@@ -1185,7 +1172,7 @@ export default function App() {
                     <Users className="w-3.5 h-3.5 text-purple-500" /> Access State:
                   </span>
                   <span className="font-mono font-medium text-slate-700 dark:text-slate-300">
-                    {session?.user ? `User (${session.user.email || 'Active'})` : isGuest ? 'Instant Guest Mode' : 'Authenticating'}
+                    {session?.user ? `User (${session.user.email || 'Active'})` : 'Not signed in'}
                   </span>
                 </div>
               </div>
