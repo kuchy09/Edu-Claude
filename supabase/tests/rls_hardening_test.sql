@@ -108,9 +108,10 @@ end $$;
 reset role;
 
 select name, case when ok then 'PASS' else 'FAIL' end as result from results order by ok, name;
-select count(*) filter (where not ok) as failures from results \gset
+do $$
+begin
+  if exists (select 1 from results where not coalesce(ok, false)) then
+    raise exception 'SQL tests failed: % check(s)', (select count(*) from results where not coalesce(ok, false));
+  end if;
+end $$;
 rollback;
-\if :failures
-  \echo 'FAILURES:' :failures
-  \quit 1
-\endif
