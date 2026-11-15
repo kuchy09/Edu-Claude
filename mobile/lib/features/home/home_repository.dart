@@ -146,13 +146,13 @@ class HomeRepository {
     if (profile == null || !profile.hasStudies) return const [];
     final rows = await _db.rpc('recommended_books', params: {'p_limit': 14});
     if (rows is! List) return const [];
-    return [
-      for (final row in rows)
-        if (row is Map &&
-                Book.tryFromRecommendedRow(Map<String, dynamic>.from(row))
-            case final book? when !exclude.contains(book.id))
-          book,
-    ].take(10).toList();
+    final books = <Book>[];
+    for (final row in rows) {
+      if (row is! Map) continue;
+      final book = Book.tryFromRecommendedRow(Map<String, dynamic>.from(row));
+      if (book != null && !exclude.contains(book.id)) books.add(book);
+    }
+    return books.take(10).toList();
   }
 
   Future<TutorQuota?> _quota() async {

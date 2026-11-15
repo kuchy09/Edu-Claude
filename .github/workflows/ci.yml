@@ -82,7 +82,10 @@ jobs:
       - name: Analyze
         run: |
           set +e
-          flutter analyze 2>&1 | tee analyze.log
+          # Notices (infos) are listed but don't fail the build: Flutter 3.47 deprecated
+          # package:flutter/material.dart in favour of the material_ui package, which is a
+          # separate migration. Warnings and errors still fail.
+          flutter analyze --no-fatal-infos 2>&1 | tee analyze.log
           status=${PIPESTATUS[0]}
           # Show each finding as an annotation on the pull request.
           awk -F ' • ' '/ • [^ ]*:[0-9]+:[0-9]+ • / {
