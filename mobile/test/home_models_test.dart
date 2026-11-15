@@ -250,6 +250,57 @@ void main() {
       );
     });
 
+    test('profile reads the sign-up selection', () {
+      final p = Profile.fromRow({
+        'full_name': 'Amina Wanjiru',
+        'curriculum': 'CBC',
+        'education_level': 'Grade 9 (Junior School)',
+        'curriculum_id': 1,
+        'grade_level_id': 11,
+        'subject_ids': [1, 4.0, 'junk'],
+      });
+      expect(p.hasStudies, isTrue);
+      expect(p.curriculumId, 1);
+      expect(p.gradeLevelId, 11);
+      expect(p.subjectIds.length, 2);
+      expect(p.studiesSummary, 'CBC · Grade 9 (Junior School)');
+      final none = Profile.fromRow({'full_name': 'X'});
+      expect(none.hasStudies, isFalse);
+      expect(none.studiesSummary, isNull);
+      expect(none.subjectIds.isEmpty, isTrue);
+      expect(Profile.fromRow(null).hasStudies, isFalse);
+    });
+
+    test('books from the structured catalog and from recommended_books', () {
+      final b = Book.tryFromCurriculumRow({
+        'id': 'abc',
+        'title': 'Top Scholar Maths',
+        'publisher': 'KLB',
+        'cover_image_url': 'https://x/y.png',
+        'category': 'PAST_PAPER',
+      })!;
+      expect(b.author, 'KLB');
+      expect(b.coverImage, 'https://x/y.png');
+      expect(b.category, 'Past papers');
+      expect(b.cardSubtitle, 'KLB');
+      final r = Book.tryFromRecommendedRow({
+        'id': 'def',
+        'title': 'Physics',
+        'publisher': 'JKF',
+        'category': 'STUDENT_TEXTBOOK',
+        'subject_name': 'Physics',
+        'grade_name': 'Grade 10 (Senior School)',
+      })!;
+      expect(r.subjectName, 'Physics');
+      expect(r.gradeName, 'Grade 10 (Senior School)');
+      expect(r.cardSubtitle, 'Physics');
+      expect(Book.tryFromCurriculumRow({'title': 'No id'}), isNull);
+      expect(
+        Book.tryFromRecommendedRow({'id': 'x', 'category': 'OTHER'})!.category,
+        'OTHER',
+      );
+    });
+
     test('profile first name and book parsing', () {
       expect(
         Profile.fromRow({'full_name': '  Amina Wanjiru '}).firstName,
