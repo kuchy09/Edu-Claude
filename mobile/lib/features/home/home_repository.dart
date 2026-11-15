@@ -17,8 +17,12 @@ class HomeRepository {
 
   final SupabaseClient _db;
 
-  static const _bookColumns =
-      'id, title, author, cover_image, category, education_level, curriculum';
+  // The structured catalog; the same one `recommended_books` reads.
+  static const _bookColumns = 'id, title, publisher, cover_image_url, category';
+
+  static final _uuid = RegExp(
+    r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+  );
 
   Future<HomeData> load({required String userId}) async {
     final failed = <String>[];
@@ -90,7 +94,9 @@ class HomeRepository {
   Future<Profile> _profile(String userId) async {
     final row = await _db
         .from('profiles')
-        .select('full_name, education_level, curriculum')
+        .select(
+          'full_name, education_level, curriculum, curriculum_id, grade_level_id, subject_ids',
+        )
         .eq('id', userId)
         .maybeSingle();
     return Profile.fromRow(row);
@@ -115,47 +121,36 @@ class HomeRepository {
         .limit(10);
     if (progress.isEmpty) return const [];
 
-    final ids = [for (final r in progress) '${r['book_id']}'];
+    final ids = [
+      for (final r in progress)
+        if (_uuid.hasMatch('${r['book_id']}')) '${r['book_id']}',
+    ];
+    if (ids.isEmpty) return const [];
     final bookRows = await _db
-        .from('books')
+        .from('curriculum_books')
         .select(_bookColumns)
         .inFilter('id', ids);
     final books = <String, Book>{
       for (final row in bookRows)
-        if (Book.tryFromRow(row) case final book?) book.id: book,
+        if (Book.tryFromCurriculumRow(row) case final book?) book.id: book,
     };
     return joinContinueReading(progress, books);
   }
 
+  /// Books for this student's curriculum, class and subjects (decided by the database).
+  /// Nothing is returned until the student has chosen a curriculum.
   Future<List<Book>> _recommended(
     Profile? profile, {
     required Set<String> exclude,
   }) async {
-    // Strip characters that have meaning in a filter pattern.
-    final curriculum = profile?.curriculum
-        ?.replaceAll(RegExp(r'[%_\\,()*]'), ' ')
-        .trim();
-
-    List<Map<String, dynamic>> rows = const [];
-    if (curriculum != null && curriculum.isNotEmpty) {
-      rows = await _db
-          .from('books')
-          .select(_bookColumns)
-          .ilike('curriculum', '%$curriculum%')
-          .order('created_at', ascending: false)
-          .limit(14);
-    }
-    if (rows.isEmpty) {
-      rows = await _db
-          .from('books')
-          .select(_bookColumns)
-          .order('created_at', ascending: false)
-          .limit(14);
-    }
+    if (profile == null || !profile.hasStudies) return const [];
+    final rows = await _db.rpc('recommended_books', params: {'p_limit': 14});
+    if (rows is! List) return const [];
     return [
       for (final row in rows)
-        if (Book.tryFromRow(row) case final book?
-            when !exclude.contains(book.id))
+        if (row is Map &&
+                Book.tryFromRecommendedRow(Map<String, dynamic>.from(row))
+            case final book? when !exclude.contains(book.id))
           book,
     ].take(10).toList();
   }
