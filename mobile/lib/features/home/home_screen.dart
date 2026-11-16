@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../studies/studies_models.dart';
+import '../studies/studies_picker.dart';
+import '../studies/studies_providers.dart';
 import 'home_models.dart';
 import 'home_providers.dart';
 
@@ -134,6 +137,10 @@ class _HomeContent extends StatelessWidget {
         _DailyGoalCard(goal: data.goal, now: now),
         const SizedBox(height: 16),
         _TutorCard(quota: data.quota),
+        if (!data.profile.hasStudies) ...[
+          const SizedBox(height: 16),
+          _StudiesPromptCard(profile: data.profile),
+        ],
         const SizedBox(height: 24),
         _Shelf(
           title: 'Continue reading',
@@ -150,10 +157,17 @@ class _HomeContent extends StatelessWidget {
         const SizedBox(height: 24),
         _Shelf(
           title: 'Recommended for you',
-          emptyText: 'No recommendations yet. Check back soon.',
+          subtitle: data.profile.studiesSummary,
+          trailing: data.profile.hasStudies
+              ? _ChangeStudiesButton(profile: data.profile)
+              : null,
+          emptyText: data.profile.hasStudies
+              ? 'We don\'t have books for this selection yet. '
+                    'Try changing your class or subjects.'
+              : 'Choose what you study to see books picked for you.',
           children: [
             for (final book in data.recommended)
-              _BookCard(book: book, subtitle: book.author ?? book.category),
+              _BookCard(book: book, subtitle: book.cardSubtitle),
           ],
         ),
       ],
@@ -501,9 +515,13 @@ class _Shelf extends StatelessWidget {
     required this.title,
     required this.emptyText,
     required this.children,
+    this.subtitle,
+    this.trailing,
   });
 
   final String title;
+  final String? subtitle;
+  final Widget? trailing;
   final String emptyText;
   final List<Widget> children;
 
@@ -513,7 +531,13 @@ class _Shelf extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: theme.textTheme.titleLarge),
+        Row(
+          children: [
+            Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
+            if (trailing != null) trailing!,
+          ],
+        ),
+        if (subtitle != null) Text(subtitle!, style: theme.textTheme.bodySmall),
         const SizedBox(height: 12),
         if (children.isEmpty)
           Text(emptyText, style: theme.textTheme.bodyMedium)
@@ -612,6 +636,165 @@ class _BookCover extends StatelessWidget {
               loadingBuilder: (_, child, loading) =>
                   loading == null ? child : placeholder,
             ),
+    );
+  }
+}
+
+/// Shown until the student has chosen what they study.
+class _StudiesPromptCard extends ConsumerWidget {
+  const _StudiesPromptCard({required this.profile});
+  final Profile profile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('What do you study?', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            const Text(
+              'Choose your curriculum, class and subjects and we\'ll show books that fit.',
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => showStudiesEditor(context, ref, profile),
+              child: const Text('Choose'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChangeStudiesButton extends ConsumerWidget {
+  const _ChangeStudiesButton({required this.profile});
+  final Profile profile;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return TextButton(
+      onPressed: () => showStudiesEditor(context, ref, profile),
+      child: const Text('Change'),
+    );
+  }
+}
+
+/// Lets the student change the curriculum, class and subjects behind their book list.
+void showStudiesEditor(BuildContext context, WidgetRef ref, Profile profile) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheetContext) => _StudiesEditor(
+      initial: StudiesSelection(
+        curriculumId: profile.curriculumId,
+        gradeLevelId: profile.gradeLevelId,
+        subjectIds: profile.subjectIds.toSet(),
+      ),
+      onSave: (selection) async {
+        final user = ref.read(supabaseProvider).auth.currentUser;
+        if (user == null) return;
+        await ref
+            .read(studiesRepositoryProvider)
+            .saveSelection(user.id, selection);
+        ref.invalidate(homeProvider);
+        if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+      },
+    ),
+  );
+}
+
+class _StudiesEditor extends ConsumerStatefulWidget {
+  const _StudiesEditor({required this.initial, required this.onSave});
+
+  final StudiesSelection initial;
+  final Future<void> Function(StudiesSelection selection) onSave;
+
+  @override
+  ConsumerState<_StudiesEditor> createState() => _StudiesEditorState();
+}
+
+class _StudiesEditorState extends ConsumerState<_StudiesEditor> {
+  late StudiesSelection _selection = widget.initial;
+  bool _saving = false;
+
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    try {
+      await widget.onSave(_selection);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Couldn\'t save your choice. Try again.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final catalog = ref.watch(studiesCatalogProvider);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        0,
+        20,
+        20 + MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: catalog.when(
+        loading: () => const SizedBox(
+          height: 160,
+          child: Center(child: CircularProgressIndicator()),
+        ),
+        error: (_, __) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Couldn\'t load the list. Check your internet.'),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: () => ref.invalidate(studiesCatalogProvider),
+              child: const Text('Try again'),
+            ),
+          ],
+        ),
+        data: (data) => SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'What do you study?',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              StudiesPicker(
+                catalog: data,
+                selection: _selection,
+                onChanged: (s) => setState(() => _selection = s),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: _saving || !_selection.isComplete ? null : _save,
+                  child: _saving
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Save'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

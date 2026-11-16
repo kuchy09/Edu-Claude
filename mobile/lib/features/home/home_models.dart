@@ -199,21 +199,58 @@ class ReadingGoal {
 }
 
 class Profile {
-  const Profile({this.fullName, this.educationLevel, this.curriculum});
+  const Profile({
+    this.fullName,
+    this.educationLevel,
+    this.curriculum,
+    this.curriculumId,
+    this.gradeLevelId,
+    this.subjectIds = const [],
+  });
 
-  factory Profile.fromRow(Map<String, dynamic>? row) => row == null
-      ? const Profile()
-      : Profile(
-          fullName: _str(row['full_name']),
-          educationLevel: _str(row['education_level']),
-          curriculum: _str(row['curriculum']),
-        );
+  factory Profile.fromRow(Map<String, dynamic>? row) {
+    if (row == null) return const Profile();
+    final rawSubjects = row['subject_ids'];
+    return Profile(
+      fullName: _str(row['full_name']),
+      educationLevel: _str(row['education_level']),
+      curriculum: _str(row['curriculum']),
+      curriculumId: row['curriculum_id'] is num
+          ? (row['curriculum_id'] as num).toInt()
+          : null,
+      gradeLevelId: row['grade_level_id'] is num
+          ? (row['grade_level_id'] as num).toInt()
+          : null,
+      subjectIds: rawSubjects is List
+          ? [
+              for (final v in rawSubjects)
+                if (v is num) v.toInt(),
+            ]
+          : const [],
+    );
+  }
 
   final String? fullName;
+
+  /// Grade name chosen at sign-up (kept in step with [gradeLevelId] by the database).
   final String? educationLevel;
+
+  /// Curriculum name chosen at sign-up, for example CBC or KCSE.
   final String? curriculum;
+  final int? curriculumId;
+  final int? gradeLevelId;
+  final List<int> subjectIds;
 
   String? get firstName => fullName?.split(RegExp(r'\s+')).first;
+
+  /// True once the student has chosen what they study.
+  bool get hasStudies => curriculumId != null;
+
+  /// For example "CBC · Grade 9 (Junior School)", or null if nothing was chosen.
+  String? get studiesSummary {
+    final parts = [curriculum, educationLevel].whereType<String>().toList();
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
 }
 
 class Book {
@@ -225,9 +262,11 @@ class Book {
     this.category,
     this.educationLevel,
     this.curriculum,
+    this.subjectName,
+    this.gradeName,
   });
 
-  /// Returns null if the row has no usable id.
+  /// A row of the legacy `books` table. Returns null if the row has no usable id.
   static Book? tryFromRow(Map<String, dynamic> row) {
     final id = row['id'] == null ? null : '${row['id']}';
     if (id == null || id.isEmpty) return null;
@@ -242,6 +281,34 @@ class Book {
     );
   }
 
+  /// A row of `curriculum_books` (the publisher is shown where an author would be).
+  static Book? tryFromCurriculumRow(Map<String, dynamic> row) {
+    final id = row['id'] == null ? null : '${row['id']}';
+    if (id == null || id.isEmpty) return null;
+    return Book(
+      id: id,
+      title: _str(row['title']) ?? 'Untitled book',
+      author: _str(row['publisher']),
+      coverImage: _str(row['cover_image_url']),
+      category: _prettyCategory(_str(row['category'])),
+    );
+  }
+
+  /// A row returned by the `recommended_books` database function.
+  static Book? tryFromRecommendedRow(Map<String, dynamic> row) {
+    final base = tryFromCurriculumRow(row);
+    if (base == null) return null;
+    return Book(
+      id: base.id,
+      title: base.title,
+      author: base.author,
+      coverImage: base.coverImage,
+      category: base.category,
+      subjectName: _str(row['subject_name']),
+      gradeName: _str(row['grade_name']),
+    );
+  }
+
   final String id;
   final String title;
   final String? author;
@@ -249,7 +316,21 @@ class Book {
   final String? category;
   final String? educationLevel;
   final String? curriculum;
+  final String? subjectName;
+  final String? gradeName;
+
+  /// Short line for a book card: subject if known, otherwise publisher or category.
+  String? get cardSubtitle => subjectName ?? author ?? category;
 }
+
+/// STUDENT_TEXTBOOK -> "Textbook", PAST_PAPER -> "Past papers", ...
+String? _prettyCategory(String? raw) => switch (raw) {
+  'STUDENT_TEXTBOOK' => 'Textbook',
+  'TEACHERS_GUIDE' => "Teacher's guide",
+  'REVISION_GUIDE' => 'Revision guide',
+  'PAST_PAPER' => 'Past papers',
+  _ => raw,
+};
 
 class ContinueReadingItem {
   const ContinueReadingItem({

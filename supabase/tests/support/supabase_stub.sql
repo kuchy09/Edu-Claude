@@ -17,9 +17,16 @@ create table auth.users (
   raw_user_meta_data jsonb default '{}'::jsonb
 );
 create function auth.uid() returns uuid language sql stable as
-  $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  $$ select coalesce(
+       nullif(current_setting('request.jwt.claim.sub', true), ''),
+       nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'
+     )::uuid $$;
 create function auth.role() returns text language sql stable as
-  $$ select coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon') $$;
+  $$ select coalesce(
+       nullif(current_setting('request.jwt.claim.role', true), ''),
+       nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role',
+       'anon'
+     ) $$;
 
 drop publication if exists supabase_realtime;
 create publication supabase_realtime;
