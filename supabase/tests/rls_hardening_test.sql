@@ -13,6 +13,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('aaaaaaaa-0000-0000-0000-000000000002', 'b@x.test', '{"full_name":"Brian","role":"admin"}'),
   ('aaaaaaaa-0000-0000-0000-000000000003', 'c@x.test', '{}');
 insert into public.profiles (id, role) values ('aaaaaaaa-0000-0000-0000-000000000003', 'admin') on conflict (id) do update set role='admin';
+insert into public.messages (content, user_id, user_email) values ('hello', 'aaaaaaaa-0000-0000-0000-000000000001', 'a@x.test');
+insert into public.book_content_chunks (book_id, page_number, content_text)
+  select id, 1, 'chunk' from public.curriculum_books limit 1;
 
 create function pg_temp.as_user(uid text) returns void language plpgsql as $$
 begin
@@ -38,6 +41,9 @@ do $$ begin
     insert into results values ('anon cannot insert profiles', false);
   exception when insufficient_privilege then insert into results values ('anon cannot insert profiles', true); end;
 end $$;
+insert into results select 'anon cannot read messages', (select count(*) = 0 from public.messages);
+insert into results select 'anon cannot read textbook chunks', (select count(*) = 0 from public.book_content_chunks);
+insert into results select 'anon can still browse the catalog', (select count(*) > 0 from public.curriculum_books);
 reset role;
 
 -- 3. signed-in user A
@@ -56,6 +62,9 @@ do $$ begin
     insert into results values ('user cannot insert a profile for another id', false);
   exception when insufficient_privilege then insert into results values ('user cannot insert a profile for another id', true); end;
 end $$;
+
+insert into results select 'signed-in user can read messages and chunks',
+  (select count(*) > 0 from public.messages) and (select count(*) > 0 from public.book_content_chunks);
 
 -- 4. friend requests
 do $$ begin
