@@ -12,6 +12,22 @@
 
 Backblaze B2 is storage, not a place code is deployed. GitHub never pushes code or files into it. What is kept in git is the bucket's **configuration** (CORS), and the **credentials** are stored as secrets in the platforms that use the bucket.
 
+## Keeping Edu-Claude and Edu AI separate
+
+Both live in the same Vercel team (Edu AI Hobby) and the same Supabase organisation (Edu AI Org), but they share nothing:
+
+| | **Edu-Claude** (this repo) | **Edu AI** (the older app) |
+| --- | --- | --- |
+| GitHub repo | `kuchy09/Edu-Claude` | `kuchy09/EduAI` |
+| Vercel project | `edu-claude` | `edu-ai` |
+| Supabase project | `Edu-Claude` (`cufdxbqhmqbvdethodyb`) | `Edu AI` (`bkvqckohhppylmgmfyod`) |
+
+Rules that keep it that way:
+- **Vercel variables are set per project.** Open the `edu-claude` project (the address contains `/myeduai/edu-claude/`) and add its variables under *Settings, Environment Variables*. Never use team-wide shared variables; `edu-ai` keeps its own, still pointing at the old Supabase project.
+- **GitHub variables and secrets** (`SUPABASE_PROJECT_ID`, `SUPABASE_ACCESS_TOKEN`, ...) belong to this repository only. The deploy workflow also refuses to run unless `SUPABASE_PROJECT_ID` is the Edu-Claude ref.
+- **Supabase Auth settings** (site URL, redirect URLs, email confirmation) are per project: set them on `Edu-Claude` with the `edu-claude` site address, and leave `Edu AI` alone.
+- A change here only reaches `edu-ai` if that project is connected to this repository. Check *edu-ai, Settings, Git*: it must show `kuchy09/EduAI`, not `Edu-Claude`.
+
 ## Normal flow
 
 1. Open a pull request. CI runs. Vercel builds a preview of the web app.
