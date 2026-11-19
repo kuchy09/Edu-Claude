@@ -37,6 +37,15 @@ jobs:
         with:
           version: latest
 
+      # This repository deploys to the Edu-Claude Supabase project only. The older
+      # "Edu AI" project must never be touched from here, even by a mistyped variable.
+      - name: Refuse to deploy to any other Supabase project
+        run: |
+          if [ "$SUPABASE_PROJECT_ID" != "cufdxbqhmqbvdethodyb" ]; then
+            echo "::error::SUPABASE_PROJECT_ID must be cufdxbqhmqbvdethodyb (Edu-Claude). Refusing to deploy to a different project."
+            exit 1
+          fi
+
       - name: Link project
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
 
