@@ -5,6 +5,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Browser-visible variables: VITE_… (Vite's default) and NEXT_PUBLIC_… (so settings
+    // named the Next.js way in Vercel also work). Never expose secrets with these prefixes.
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
