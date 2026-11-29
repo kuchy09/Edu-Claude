@@ -1,16 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
-import { DEFAULT_SUPABASE_PUBLISHABLE_KEY, DEFAULT_SUPABASE_URL } from './supabaseDefaults';
+import { resolveSupabaseConfig } from './supabaseDefaults';
 
 // Resolve Supabase Project URL (supports Vite & Next.js conventions)
-const supabaseUrl = 
+const envSupabaseUrl = 
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SUPABASE_URL) ||
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.NEXT_PUBLIC_SUPABASE_URL) ||
   (typeof process !== 'undefined' && (process.env?.NEXT_PUBLIC_SUPABASE_URL || process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL)) ||
-  // Production builds fall back to the Edu-Claude project's public URL (see supabaseDefaults.ts).
-  DEFAULT_SUPABASE_URL;
+  '';
 
 // Resolve Supabase API Key (supports updated Publishable Key interface as well as legacy Anon Key)
-const supabaseApiKey = 
+const envSupabaseApiKey = 
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SUPABASE_PUBLISHABLE_KEY) ||
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_SUPABASE_ANON_KEY) ||
   (typeof import.meta !== 'undefined' && (import.meta as any).env?.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) ||
@@ -23,8 +22,14 @@ const supabaseApiKey =
     process.env?.VITE_SUPABASE_ANON_KEY ||
     process.env?.SUPABASE_ANON_KEY
   )) ||
-  // Production builds fall back to the project's public *publishable* key (never a secret key).
-  DEFAULT_SUPABASE_PUBLISHABLE_KEY;
+  '';
+
+// Environment settings win; production builds fall back to the Edu-Claude project's public
+// values, and a URL pointing at the old Edu AI project is never used (see supabaseDefaults.ts).
+const { url: supabaseUrl, key: supabaseApiKey } = resolveSupabaseConfig({
+  url: envSupabaseUrl,
+  key: envSupabaseApiKey,
+});
 
 const isRealUrl = Boolean(
   supabaseUrl && 
