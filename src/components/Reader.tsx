@@ -884,7 +884,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
 
   const themeClasses: Record<string, string> = {
     sepia: 'bg-[#F4ECD8] text-[#2C2925]',
-    dark: 'bg-[#121212] text-[#EDEDED]',
+    dark: 'bg-[#0f1714] text-[#ecefe6]',
     amoled: 'bg-black text-[#E5E5EA]'
   };
 
@@ -892,7 +892,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
     <div className={`fixed inset-0 z-50 flex flex-col ${fontFamily === 'serif' ? 'font-serif' : 'font-sans'} ${themeClasses[theme]} transition-colors duration-250 main-canvas-bg`}>
       {/* Reader Header */}
       <header className={`h-16 backdrop-blur-2xl backdrop-saturate-150 border-b flex items-center justify-between px-4 sticky top-0 shrink-0 font-sans z-30 transition-colors duration-250 ${
-        theme === 'dark' ? 'bg-[#121212]/85 border-white/10 text-[#EDEDED]' : 
+        theme === 'dark' ? 'bg-[#0f1714]/85 border-white/10 text-[#ecefe6]' : 
         theme === 'amoled' ? 'bg-black/80 border-stone-800 text-[#E5E5EA]' :
         'bg-[#F4ECD8]/85 border-stone-300/60 text-[#2C2925]'
       }`}>
@@ -977,7 +977,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
             </button>
 
             {showSettingsDropdown && (
-              <div className={`absolute right-0 top-full mt-2 w-72 rounded-2xl shadow-2xl border backdrop-blur-2xl p-4 flex flex-col gap-4 z-50 animate-in fade-in zoom-in-95 duration-150 ${theme === 'dark' ? 'bg-[#1C1C1E]/95 border-[#2C2C2E] text-white' : theme === 'amoled' ? 'bg-black/95 border-stone-800 text-white' : 'bg-white/95 border-stone-200 text-stone-900'}`}>
+              <div className={`absolute right-0 top-full mt-2 w-72 rounded-2xl shadow-2xl border backdrop-blur-2xl p-4 flex flex-col gap-4 z-50 animate-in fade-in zoom-in-95 duration-150 ${theme === 'dark' ? 'bg-[#18231f]/95 border-[#29362f] text-white' : theme === 'amoled' ? 'bg-black/95 border-stone-800 text-white' : 'bg-white/95 border-stone-200 text-stone-900'}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider opacity-60">Reader View</span>
                   <button onClick={() => setShowSettingsDropdown(false)} className="p-1.5 opacity-50 hover:opacity-100">
@@ -1082,14 +1082,14 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
           onTouchEnd={handleTouchEnd}
           onDoubleClick={handleDoubleClick}
           className={`flex-1 flex overflow-hidden items-center justify-center relative ${showSidebar ? 'mr-0 lg:mr-80' : ''} transition-all duration-300 ${
-            theme === 'dark' ? 'bg-[#1C1C1E]' : theme === 'amoled' ? 'bg-black' : 'bg-[#F4ECD8]'
+            theme === 'dark' ? 'bg-[#18231f]' : theme === 'amoled' ? 'bg-black' : 'bg-[#F4ECD8]'
           }`}
         >
           {book ? (
             <div 
               ref={pdfContainerRef} 
               className={`flex-1 h-full overflow-y-auto flex justify-center pb-28 pt-2 transition-colors duration-250 ${
-                theme === 'dark' ? 'bg-[#1C1C1E]' : theme === 'amoled' ? 'bg-black' : 'bg-[#F4ECD8]'
+                theme === 'dark' ? 'bg-[#18231f]' : theme === 'amoled' ? 'bg-black' : 'bg-[#F4ECD8]'
               }`}
             >
               <Document
@@ -1195,7 +1195,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
                     {renderTextWithHighlights("Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.")}
                   </p>
                   
-                  <div className={`p-6 md:p-8 rounded-2xl border-l-4 border-brand-500 italic my-8 md:my-10 font-sans shadow-sm ${theme === 'dark' ? 'bg-[#2C2C2E] text-[#E5E5EA]' : theme === 'amoled' ? 'bg-[#141414] text-[#E5E5EA]' : 'bg-[#EAE0C8] text-[#2C2925]'}`}>
+                  <div className={`p-6 md:p-8 rounded-2xl border-l-4 border-brand-500 italic my-8 md:my-10 font-sans shadow-sm ${theme === 'dark' ? 'bg-[#29362f] text-[#E5E5EA]' : theme === 'amoled' ? 'bg-[#111a17] text-[#E5E5EA]' : 'bg-[#EAE0C8] text-[#2C2925]'}`}>
                     "{renderTextWithHighlights(`The principles of ${book.category} explored in ${book.title} represent a cornerstone of modern educational frameworks.`)}"
                   </div>
 
@@ -1219,7 +1219,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
       <div 
         className={`pointer-events-none fixed bottom-0 inset-x-0 h-36 z-30 transition-colors duration-300 ${
           theme === 'dark' 
-            ? 'bg-gradient-to-t from-[#121212] via-[#121212]/85 to-transparent' 
+            ? 'bg-gradient-to-t from-[#0f1714] via-[#0f1714]/85 to-transparent' 
             : theme === 'amoled' 
               ? 'bg-gradient-to-t from-black via-black/90 to-transparent' 
               : 'bg-gradient-to-t from-[#F4ECD8] via-[#F4ECD8]/85 to-transparent'
@@ -1488,7 +1488,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               className={`w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border flex flex-col gap-4 relative overflow-hidden backdrop-blur-2xl ${
                 theme === 'dark' 
-                  ? 'bg-[#1C1C1E]/95 border-[#2C2C2E] text-stone-100 shadow-[0_25px_60px_rgba(0,0,0,0.8)]' 
+                  ? 'bg-[#18231f]/95 border-[#29362f] text-stone-100 shadow-[0_25px_60px_rgba(0,0,0,0.8)]' 
                   : theme === 'amoled' 
                     ? 'bg-black/95 border-stone-800 text-stone-100 shadow-[0_25px_60px_rgba(0,0,0,0.95)]' 
                     : 'bg-white/95 border-stone-200 text-stone-900 shadow-2xl'
@@ -1517,7 +1517,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
               {noteDraftSnippet && (
                 <div className={`p-3 rounded-2xl border text-xs italic ${
                   theme === 'dark' 
-                    ? 'bg-[#2C2C2E]/60 border-stone-700/60 text-stone-300' 
+                    ? 'bg-[#29362f]/60 border-stone-700/60 text-stone-300' 
                     : theme === 'amoled' 
                       ? 'bg-stone-900/60 border-stone-800 text-stone-300' 
                       : 'bg-stone-100/80 border-stone-200 text-stone-700'
@@ -1568,7 +1568,7 @@ export function Reader({ book, onClose, onOpenAi, onAddBookmark, bookmarks, user
                           : 'font-mono text-xs'
                   } ${
                     theme === 'dark' 
-                      ? 'bg-[#2C2C2E]/40 border-stone-700/60 text-stone-100 focus:border-brand-500' 
+                      ? 'bg-[#29362f]/40 border-stone-700/60 text-stone-100 focus:border-brand-500' 
                       : theme === 'amoled' 
                         ? 'bg-stone-900/40 border-stone-800 text-stone-100 focus:border-brand-500' 
                         : 'bg-white border-stone-200 text-stone-900 focus:border-brand-500'

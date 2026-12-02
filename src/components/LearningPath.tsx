@@ -102,14 +102,14 @@ export function LearningPath({ user }: LearningPathProps) {
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-[#EDEDED] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-[#ecefe6] tracking-tight">
               Study Plan & Roadmap
             </h2>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-500/30">
               Plan Mode
             </span>
           </div>
-          <p className="text-slate-500 dark:text-[#A0A0A0] text-sm">
+          <p className="text-slate-500 dark:text-[#a7b0a6] text-sm">
             Curated syllabus curriculum and weekly academic milestones tailored to your study cadence.
           </p>
         </div>
@@ -133,26 +133,26 @@ export function LearningPath({ user }: LearningPathProps) {
       )}
 
       {/* Plan Mode View Toggle & Progress Overview Contrast Block */}
-      <div className="contrast-blocked-card plan-card rounded-2xl p-5 border border-slate-200 dark:border-[#2a2a2a] bg-white dark:bg-[#1a1a1a]">
+      <div className="contrast-blocked-card plan-card rounded-2xl p-5 border border-slate-200 dark:border-[#273430] bg-white dark:bg-[#17211d]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#262626]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center border border-indigo-100 dark:border-indigo-500/25">
               <Target className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-[#A0A0A0]">Plan Completion</div>
-              <div className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">{completedCount} of {steps.length} Milestones Cleared ({progressPercent}%)</div>
+              <div className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-[#a7b0a6]">Plan Completion</div>
+              <div className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">{completedCount} of {steps.length} Milestones Cleared ({progressPercent}%)</div>
             </div>
           </div>
 
           {/* Segmented Mode Selector */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#141414] rounded-xl border border-slate-200/60 dark:border-white/10 self-start sm:self-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#111a17] rounded-xl border border-slate-200/60 dark:border-white/10 self-start sm:self-auto">
             <button
               onClick={() => setPlanMode('roadmap')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 planMode === 'roadmap'
-                  ? 'bg-white dark:bg-[#252525] text-slate-900 dark:text-[#EDEDED] shadow-xs border border-transparent dark:border-white/10'
-                  : 'text-slate-500 dark:text-[#A0A0A0] hover:text-slate-800 dark:hover:text-[#EDEDED]'
+                  ? 'bg-white dark:bg-[#252525] text-slate-900 dark:text-[#ecefe6] shadow-xs border border-transparent dark:border-white/10'
+                  : 'text-slate-500 dark:text-[#a7b0a6] hover:text-slate-800 dark:hover:text-[#ecefe6]'
               }`}
             >
               Curriculum Roadmap
@@ -161,8 +161,8 @@ export function LearningPath({ user }: LearningPathProps) {
               onClick={() => setPlanMode('weekly')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 planMode === 'weekly'
-                  ? 'bg-white dark:bg-[#252525] text-slate-900 dark:text-[#EDEDED] shadow-xs border border-transparent dark:border-white/10'
-                  : 'text-slate-500 dark:text-[#A0A0A0] hover:text-slate-800 dark:hover:text-[#EDEDED]'
+                  ? 'bg-white dark:bg-[#252525] text-slate-900 dark:text-[#ecefe6] shadow-xs border border-transparent dark:border-white/10'
+                  : 'text-slate-500 dark:text-[#a7b0a6] hover:text-slate-800 dark:hover:text-[#ecefe6]'
               }`}
             >
               Weekly Schedule
@@ -172,7 +172,7 @@ export function LearningPath({ user }: LearningPathProps) {
 
         {/* Progress Bar */}
         <div className="pt-4">
-          <div className="w-full h-2 bg-slate-100 dark:bg-[#222222] rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-slate-100 dark:bg-[#1e2924] rounded-full overflow-hidden">
             <div 
               className="h-full bg-indigo-600 dark:bg-[#6385db] rounded-full transition-all duration-500" 
               style={{ width: `${progressPercent}%` }}
@@ -211,7 +211,7 @@ export function LearningPath({ user }: LearningPathProps) {
                         <Target className="w-5 h-5" />
                       </div>
                     ) : (
-                      <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#242424] text-slate-400 dark:text-[#8E8E93] flex items-center justify-center border border-slate-200 dark:border-[#303030]">
+                      <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#202c27] text-slate-400 dark:text-[#8E8E93] flex items-center justify-center border border-slate-200 dark:border-[#2d3a35]">
                         <Circle className="w-4 h-4" />
                       </div>
                     )}
@@ -219,7 +219,7 @@ export function LearningPath({ user }: LearningPathProps) {
 
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-mono tracking-wider uppercase font-bold text-slate-400 dark:text-[#A0A0A0]">
+                      <span className="text-[11px] font-mono tracking-wider uppercase font-bold text-slate-400 dark:text-[#a7b0a6]">
                         Milestone 0{idx + 1}
                       </span>
                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
@@ -227,16 +227,16 @@ export function LearningPath({ user }: LearningPathProps) {
                           ? 'bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                           : isCurrent
                           ? 'bg-indigo-100/80 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300'
-                          : 'bg-slate-100 dark:bg-[#242424] text-slate-600 dark:text-[#A0A0A0]'
+                          : 'bg-slate-100 dark:bg-[#202c27] text-slate-600 dark:text-[#a7b0a6]'
                       }`}>
                         {step.status}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mt-1 tracking-tight">
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mt-1 tracking-tight">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A0A0A0] mt-1 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-[#a7b0a6] mt-1 leading-relaxed">
                       {step.description}
                     </p>
 
@@ -246,7 +246,7 @@ export function LearningPath({ user }: LearningPathProps) {
                         {step.concepts.map((concept, cIdx) => (
                           <span 
                             key={cIdx} 
-                            className="text-[11px] px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#121212] text-slate-700 dark:text-[#EDEDED] border border-slate-200/80 dark:border-white/10 font-medium"
+                            className="text-[11px] px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#0f1714] text-slate-700 dark:text-[#ecefe6] border border-slate-200/80 dark:border-white/10 font-medium"
                           >
                             {concept}
                           </span>
@@ -258,7 +258,7 @@ export function LearningPath({ user }: LearningPathProps) {
 
                 {/* Duration and Action */}
                 <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-white/5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-[#A0A0A0]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-[#a7b0a6]">
                     <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-[#8E8E93]" />
                     <span>{step.duration}</span>
                   </div>
@@ -278,13 +278,13 @@ export function LearningPath({ user }: LearningPathProps) {
 
       {/* Weekly Schedule Supplementary Card (when Plan Mode is weekly) */}
       {planMode === 'weekly' && (
-        <div className="contrast-blocked-card plan-card rounded-2xl p-6 border border-slate-200 dark:border-[#2a2a2a] bg-white dark:bg-[#1a1a1a] space-y-4">
+        <div className="contrast-blocked-card plan-card rounded-2xl p-6 border border-slate-200 dark:border-[#273430] bg-white dark:bg-[#17211d] space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
-              <h4 className="text-sm font-bold text-slate-900 dark:text-[#EDEDED]">Weekly Reading & Retention Rhythm</h4>
+              <h4 className="text-sm font-bold text-slate-900 dark:text-[#ecefe6]">Weekly Reading & Retention Rhythm</h4>
             </div>
-            <span className="text-xs text-slate-400 dark:text-[#A0A0A0]">4 Sessions / Week</span>
+            <span className="text-xs text-slate-400 dark:text-[#a7b0a6]">4 Sessions / Week</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -296,11 +296,11 @@ export function LearningPath({ user }: LearningPathProps) {
             ].map((slot, sIdx) => (
               <div 
                 key={sIdx}
-                className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#141414] border border-slate-200/70 dark:border-white/10"
+                className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#111a17] border border-slate-200/70 dark:border-white/10"
               >
                 <div className="text-[11px] font-bold text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">{slot.day}</div>
-                <div className="text-sm font-semibold text-slate-900 dark:text-[#EDEDED] mt-0.5">{slot.activity}</div>
-                <div className="text-xs text-slate-500 dark:text-[#A0A0A0] mt-1 flex items-center gap-1">
+                <div className="text-sm font-semibold text-slate-900 dark:text-[#ecefe6] mt-0.5">{slot.activity}</div>
+                <div className="text-xs text-slate-500 dark:text-[#a7b0a6] mt-1 flex items-center gap-1">
                   <Clock className="w-3 h-3 text-slate-400" />
                   <span>{slot.focus}</span>
                 </div>

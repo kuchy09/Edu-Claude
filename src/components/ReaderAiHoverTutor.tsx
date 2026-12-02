@@ -291,7 +291,7 @@ export function ReaderAiHoverTutor({
 
   const innerBubbleAi = 
     theme === 'amoled'
-      ? 'bg-[#141414] text-white border border-white/10'
+      ? 'bg-[#111a17] text-white border border-white/10'
       : theme === 'dark'
       ? 'bg-[#1E2536] text-slate-100 border border-slate-700/60'
       : 'bg-white text-stone-800 border border-stone-200/80 shadow-xs';

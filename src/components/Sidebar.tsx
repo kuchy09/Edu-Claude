@@ -121,7 +121,7 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
       )}
 
       {/* Sidebar content - Semi-transparent dark overlay pane */}
-      <aside className={`fixed top-0 left-0 h-screen w-72 max-w-[85vw] bg-white dark:bg-[#161616]/75 dark:backdrop-blur-2xl border-r border-slate-200 dark:border-white/10 flex flex-col z-[10001] transition-transform duration-300 ease-out shadow-2xl dark:shadow-[0_25px_60px_rgba(0,0,0,0.85)] sidebar-pane ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed top-0 left-0 h-screen w-72 max-w-[85vw] bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-2xl border-r border-slate-200 dark:border-white/10 flex flex-col z-[10001] transition-transform duration-300 ease-out shadow-2xl dark:shadow-[0_25px_60px_rgba(0,0,0,0.85)] sidebar-pane ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         {/* Brand Logo Header */}
         <div className="p-5 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-3 text-left select-none">
@@ -132,14 +132,14 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-lg font-display font-black tracking-tight text-slate-900 dark:text-[#EDEDED]">
+                <span className="text-lg font-display font-black tracking-tight text-slate-900 dark:text-[#ecefe6]">
                   Edu AI
                 </span>
                 <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-indigo-50 dark:bg-white/10 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-white/10">
                   Core
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 dark:text-[#A0A0A0] font-medium">Smart Reading & Study Suite</p>
+              <p className="text-[11px] text-slate-400 dark:text-[#a7b0a6] font-medium">Smart Reading & Study Suite</p>
             </div>
           </div>
 
@@ -165,10 +165,10 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
                   onClick={() => onChangeView(item.id)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                     isSelfActive
-                      ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold shadow-xs'
+                      ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold shadow-xs'
                       : isHighlighted
-                      ? 'bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-[#EDEDED] font-medium'
-                      : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'
+                      ? 'bg-slate-50 dark:bg-white/5 text-slate-900 dark:text-[#ecefe6] font-medium'
+                      : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -190,8 +190,8 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
                           onClick={() => onChangeView(sub.id)}
                           className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                             isThisSubActive
-                              ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-[#EDEDED] font-semibold'
-                              : 'text-slate-500 dark:text-[#A0A0A0] hover:text-slate-900 dark:hover:text-[#EDEDED] hover:bg-slate-50 dark:hover:bg-white/5'
+                              ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-[#ecefe6] font-semibold'
+                              : 'text-slate-500 dark:text-[#a7b0a6] hover:text-slate-900 dark:hover:text-[#ecefe6] hover:bg-slate-50 dark:hover:bg-white/5'
                           }`}
                         >
                           <span className={isThisSubActive ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-400 dark:text-[#8E8E93]'}>
@@ -212,15 +212,15 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
         <div className="p-3.5 border-t border-slate-100 dark:border-white/10 space-y-2">
           <button
             onClick={toggleTheme}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#181818]/70 dark:backdrop-blur-md border border-slate-100 dark:border-white/10 text-slate-700 dark:text-[#EDEDED] hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer text-xs font-medium"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#151f1b]/70 dark:backdrop-blur-md border border-slate-100 dark:border-white/10 text-slate-700 dark:text-[#ecefe6] hover:bg-slate-100 dark:hover:bg-white/10 transition-all cursor-pointer text-xs font-medium"
             title="Toggle theme"
           >
             <div className="flex items-center gap-2">
               {isDark ? <Moon className="w-4 h-4 text-indigo-300" /> : <Sun className="w-4 h-4 text-amber-500" />}
               <span>{isDark ? 'Deep Gray Dark' : 'Light Mode'}</span>
             </div>
-            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white dark:bg-[#141414]/90 border border-slate-200/60 dark:border-white/10 text-slate-500 dark:text-[#A0A0A0]">
-              {isDark ? 'Deep Gray #121212' : 'Light'}
+            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white dark:bg-[#111a17]/90 border border-slate-200/60 dark:border-white/10 text-slate-500 dark:text-[#a7b0a6]">
+              {isDark ? 'Deep Gray #0f1714' : 'Light'}
             </span>
           </button>
 
@@ -229,8 +229,8 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
               onClick={() => onChangeView('profile')}
               className={`flex-1 flex items-center gap-2.5 px-3 py-2 rounded-2xl text-xs sm:text-sm font-medium transition-all cursor-pointer min-w-0 ${
                 currentView === 'profile'
-                  ? 'bg-indigo-50 dark:bg-white/10 text-indigo-600 dark:text-[#EDEDED] dark:border dark:border-white/10 shadow-xs'
-                  : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'
+                  ? 'bg-indigo-50 dark:bg-white/10 text-indigo-600 dark:text-[#ecefe6] dark:border dark:border-white/10 shadow-xs'
+                  : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'
               }`}
             >
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 font-bold text-xs shadow-sm overflow-hidden">
@@ -248,7 +248,7 @@ export function Sidebar({ currentView, onChangeView, isOpen, onClose, user: prop
                 )}
               </div>
               <div className="text-left flex-1 min-w-0">
-                <p className="text-slate-900 dark:text-[#EDEDED] font-medium text-xs sm:text-sm truncate">
+                <p className="text-slate-900 dark:text-[#ecefe6] font-medium text-xs sm:text-sm truncate">
                   {user?.user_metadata?.full_name || 'Edu AI Learner'}
                 </p>
                 <p className="text-slate-400 dark:text-[#8E8E93] text-[11px] truncate">

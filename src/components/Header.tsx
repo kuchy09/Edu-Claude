@@ -684,7 +684,7 @@ export function Header({
             <div 
               ref={dropdownRef}
               style={dropdownStyle}
-              className="bg-white/95 dark:bg-[#161616]/85 dark:backdrop-blur-2xl rounded-2xl shadow-2xl border border-slate-200/80 dark:border-white/10 max-h-[480px] overflow-y-auto overflow-x-hidden animate-in fade-in zoom-in-95 duration-150"
+              className="bg-white/95 dark:bg-[#131d19]/85 dark:backdrop-blur-2xl rounded-2xl shadow-2xl border border-slate-200/80 dark:border-white/10 max-h-[480px] overflow-y-auto overflow-x-hidden animate-in fade-in zoom-in-95 duration-150"
             >
               
               {/* If no query is entered yet, show popular suggestions & trending topics */}

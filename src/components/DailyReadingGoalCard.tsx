@@ -123,10 +123,10 @@ export function DailyReadingGoalCard() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className={`rounded-3xl p-6 sm:p-7 border transition-all duration-300 shadow-sm relative overflow-hidden bg-white dark:bg-[#1a1a1a] scrollbar-none contrast-blocked-card plan-card [color-scheme:light] dark:[color-scheme:dark] ${
+        className={`rounded-3xl p-6 sm:p-7 border transition-all duration-300 shadow-sm relative overflow-hidden bg-white dark:bg-[#17211d] scrollbar-none contrast-blocked-card plan-card [color-scheme:light] dark:[color-scheme:dark] ${
           isCompleted 
             ? 'border-emerald-300/80 dark:border-emerald-500/35 shadow-emerald-500/10 ring-1 ring-emerald-400/30' 
-            : 'border-slate-200/90 dark:border-[#2a2a2a] hover:border-brand-300 dark:hover:border-indigo-500/40'
+            : 'border-slate-200/90 dark:border-[#273430] hover:border-brand-300 dark:hover:border-indigo-500/40'
         }`}
       >
 
@@ -142,18 +142,18 @@ export function DailyReadingGoalCard() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#EDEDED] font-display tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#ecefe6] font-display tracking-tight">
                   Daily Reading Goal
                 </h3>
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider bg-slate-100 dark:bg-[#252525] text-slate-600 dark:text-[#D1D1D6] border border-transparent dark:border-white/10">
                   {goal.type === 'time' ? (
-                    <><Clock className="w-3 h-3 text-slate-500 dark:text-[#A0A0A0]" /> Time</>
+                    <><Clock className="w-3 h-3 text-slate-500 dark:text-[#a7b0a6]" /> Time</>
                   ) : (
-                    <><BookOpen className="w-3 h-3 text-slate-500 dark:text-[#A0A0A0]" /> Pages</>
+                    <><BookOpen className="w-3 h-3 text-slate-500 dark:text-[#a7b0a6]" /> Pages</>
                   )}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-[#A0A0A0] mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-[#a7b0a6] mt-0.5">
                 {goal.type === 'time' ? 'Reading time target' : 'Page count target'} for today
               </p>
             </div>
@@ -186,7 +186,7 @@ export function DailyReadingGoalCard() {
         <div className="space-y-4 relative z-10">
           <div className="flex items-baseline justify-between">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#EDEDED] tracking-tight">
+              <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-[#ecefe6] tracking-tight">
                 {currentValue}
               </span>
               <span className="text-sm font-semibold text-slate-400 dark:text-[#8E8E93]">
@@ -207,7 +207,7 @@ export function DailyReadingGoalCard() {
 
           {/* Progress Bar Container / Scroll Pad Track */}
           <div 
-            className="relative w-full h-3 bg-slate-100 dark:bg-[#222222] rounded-full overflow-hidden p-0.5 border border-slate-200/80 dark:border-[#2e2e2e] shadow-inner"
+            className="relative w-full h-3 bg-slate-100 dark:bg-[#1e2924] rounded-full overflow-hidden p-0.5 border border-slate-200/80 dark:border-[#2e2e2e] shadow-inner"
             style={{ colorScheme: 'dark light' }}
           >
             <motion.div
@@ -223,7 +223,7 @@ export function DailyReadingGoalCard() {
           </div>
 
           {/* Motivational Status Text */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#A0A0A0]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#a7b0a6]">
             <div className="flex items-center gap-1.5">
               {isCompleted ? (
                 <>
@@ -236,7 +236,7 @@ export function DailyReadingGoalCard() {
                 <>
                   <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-[#8E8E93] shrink-0" />
                   <span>
-                    <strong className="text-slate-700 dark:text-[#EDEDED] font-semibold">{remaining} {goal.type === 'time' ? 'minutes' : 'pages'}</strong> remaining today to keep your streak!
+                    <strong className="text-slate-700 dark:text-[#ecefe6] font-semibold">{remaining} {goal.type === 'time' ? 'minutes' : 'pages'}</strong> remaining today to keep your streak!
                   </span>
                 </>
               )}
@@ -246,7 +246,7 @@ export function DailyReadingGoalCard() {
             {currentValue > 0 && (
               <button
                 onClick={handleResetToday}
-                className="text-[11px] text-slate-400 hover:text-slate-600 dark:text-[#8E8E93] dark:hover:text-[#EDEDED] inline-flex items-center gap-1 self-start sm:self-auto hover:underline cursor-pointer"
+                className="text-[11px] text-slate-400 hover:text-slate-600 dark:text-[#8E8E93] dark:hover:text-[#ecefe6] inline-flex items-center gap-1 self-start sm:self-auto hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Today
@@ -268,21 +268,21 @@ export function DailyReadingGoalCard() {
                 <button
                   id="log-time-5m-btn"
                   onClick={() => handleQuickLog(5, 'minutes')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 5m
                 </button>
                 <button
                   id="log-time-15m-btn"
                   onClick={() => handleQuickLog(15, 'minutes')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 15m
                 </button>
                 <button
                   id="log-time-30m-btn"
                   onClick={() => handleQuickLog(30, 'minutes')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 30m
                 </button>
@@ -292,21 +292,21 @@ export function DailyReadingGoalCard() {
                 <button
                   id="log-pages-2p-btn"
                   onClick={() => handleQuickLog(2, 'pages')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 2 pgs
                 </button>
                 <button
                   id="log-pages-5p-btn"
                   onClick={() => handleQuickLog(5, 'pages')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 5 pgs
                 </button>
                 <button
                   id="log-pages-10p-btn"
                   onClick={() => handleQuickLog(10, 'pages')}
-                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#222222] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#EDEDED] rounded-lg border border-slate-200/80 dark:border-[#303030] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-semibold bg-slate-50 dark:bg-[#1e2924] hover:bg-brand-50 dark:hover:bg-indigo-500/15 hover:text-brand-700 dark:hover:text-indigo-300 text-slate-600 dark:text-[#ecefe6] rounded-lg border border-slate-200/80 dark:border-[#2d3a35] hover:border-brand-200 dark:hover:border-indigo-500/30 transition-colors flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> 10 pgs
                 </button>
@@ -363,7 +363,7 @@ export function DailyReadingGoalCard() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#161616]/85 dark:backdrop-blur-2xl rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-white/10 z-10 space-y-6"
+              className="relative w-full max-w-md bg-white dark:bg-[#131d19]/85 dark:backdrop-blur-2xl rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-white/10 z-10 space-y-6"
             >
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
@@ -371,8 +371,8 @@ export function DailyReadingGoalCard() {
                     <Target className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">Configure Daily Goal</h3>
-                    <p className="text-xs text-slate-500 dark:text-[#A0A0A0]">Choose your measurement metric and daily target</p>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">Configure Daily Goal</h3>
+                    <p className="text-xs text-slate-500 dark:text-[#a7b0a6]">Choose your measurement metric and daily target</p>
                   </div>
                 </div>
               </div>
@@ -392,8 +392,8 @@ export function DailyReadingGoalCard() {
                     }}
                     className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all text-center cursor-pointer ${
                       tempType === 'time'
-                        ? 'border-brand-600 dark:border-indigo-500/60 bg-brand-50/60 dark:bg-indigo-500/15 text-brand-900 dark:text-[#EDEDED] font-semibold ring-2 ring-brand-500/20'
-                        : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-slate-600 dark:text-[#A0A0A0] bg-slate-50/50 dark:bg-white/5'
+                        ? 'border-brand-600 dark:border-indigo-500/60 bg-brand-50/60 dark:bg-indigo-500/15 text-brand-900 dark:text-[#ecefe6] font-semibold ring-2 ring-brand-500/20'
+                        : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-slate-600 dark:text-[#a7b0a6] bg-slate-50/50 dark:bg-white/5'
                     }`}
                   >
                     <Clock className={`w-5 h-5 mb-1.5 ${tempType === 'time' ? 'text-brand-600 dark:text-indigo-400' : 'text-slate-400 dark:text-[#8E8E93]'}`} />
@@ -410,8 +410,8 @@ export function DailyReadingGoalCard() {
                     }}
                     className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all text-center cursor-pointer ${
                       tempType === 'pages'
-                        ? 'border-brand-600 dark:border-indigo-500/60 bg-brand-50/60 dark:bg-indigo-500/15 text-brand-900 dark:text-[#EDEDED] font-semibold ring-2 ring-brand-500/20'
-                        : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-slate-600 dark:text-[#A0A0A0] bg-slate-50/50 dark:bg-white/5'
+                        ? 'border-brand-600 dark:border-indigo-500/60 bg-brand-50/60 dark:bg-indigo-500/15 text-brand-900 dark:text-[#ecefe6] font-semibold ring-2 ring-brand-500/20'
+                        : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-slate-600 dark:text-[#a7b0a6] bg-slate-50/50 dark:bg-white/5'
                     }`}
                   >
                     <BookOpen className={`w-5 h-5 mb-1.5 ${tempType === 'pages' ? 'text-brand-600 dark:text-indigo-400' : 'text-slate-400 dark:text-[#8E8E93]'}`} />
@@ -440,7 +440,7 @@ export function DailyReadingGoalCard() {
                         className={`py-2 px-3 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-slate-900 dark:bg-indigo-600/80 text-white border-slate-900 dark:border-indigo-500 shadow-xs'
-                            : 'bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-[#EDEDED] border-slate-200 dark:border-white/10'
+                            : 'bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-[#ecefe6] border-slate-200 dark:border-white/10'
                         }`}
                       >
                         {preset} {tempType === 'time' ? 'mins' : 'pgs'}
@@ -468,7 +468,7 @@ export function DailyReadingGoalCard() {
                         setTempTarget(parsed);
                       }
                     }}
-                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#141414] border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-[#EDEDED] font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-sm"
+                    className="w-full px-4 py-3 bg-slate-50 dark:bg-[#111a17] border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-[#ecefe6] font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all text-sm"
                     placeholder={`Enter custom ${tempType === 'time' ? 'minutes' : 'pages'}`}
                   />
                   <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 dark:text-[#8E8E93] uppercase">
@@ -482,7 +482,7 @@ export function DailyReadingGoalCard() {
                 <button
                   type="button"
                   onClick={() => setIsConfigOpen(false)}
-                  className="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#EDEDED] font-semibold text-sm hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#ecefe6] font-semibold text-sm hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
