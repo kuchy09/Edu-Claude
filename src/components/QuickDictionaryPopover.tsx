@@ -191,7 +191,7 @@ export function QuickDictionaryPopover({
             ? 'border-amber-900/15 bg-[#F9F5EB]/95 text-[#2C2925]' 
             : theme === 'amoled'
             ? 'border-white/20 bg-black/95 text-white'
-            : 'border-white/20 bg-[#1C1C1E]/95 text-stone-100'
+            : 'border-white/20 bg-[#18231f]/95 text-stone-100'
         }`}
       >
         {/* Specular rim top light */}

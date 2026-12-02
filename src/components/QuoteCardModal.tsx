@@ -72,7 +72,7 @@ const THEMES: Record<QuoteThemeId, QuoteThemeConfig> = {
     id: 'aura',
     name: 'Indigo Aura',
     badge: 'Modern',
-    bgGradient: 'from-[#3730A3] via-[#4F46E5] to-[#7C3AED]',
+    bgGradient: 'from-[#1c2d59] via-[#2c4fae] to-[#4066c8]',
     previewBg: 'bg-gradient-to-br from-indigo-900 via-indigo-700 to-purple-800 text-white',
     textColor: 'text-white',
     accentColor: 'text-amber-300',
@@ -601,7 +601,7 @@ export function QuoteCardModal({
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
-                        <div className={`w-3.5 h-3.5 rounded-full border shadow-inner ${t.id === 'sepia' ? 'bg-[#F4ECD8]' : t.id === 'obsidian' ? 'bg-[#1C1C1E]' : t.id === 'aura' ? 'bg-indigo-600' : t.id === 'sage' ? 'bg-[#3E745A]' : 'bg-white'}`} />
+                        <div className={`w-3.5 h-3.5 rounded-full border shadow-inner ${t.id === 'sepia' ? 'bg-[#F4ECD8]' : t.id === 'obsidian' ? 'bg-[#18231f]' : t.id === 'aura' ? 'bg-indigo-600' : t.id === 'sage' ? 'bg-[#3E745A]' : 'bg-white'}`} />
                         {theme === t.id && <Check className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
                       </div>
                       <span className="text-[11px] font-semibold text-slate-800 dark:text-slate-200 truncate">

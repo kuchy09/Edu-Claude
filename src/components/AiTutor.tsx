@@ -731,7 +731,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
   ];
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#161616]/75 dark:backdrop-blur-xl border-r border-slate-200/60 dark:border-white/10 font-sans select-none sidebar-pane">
+    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#131d19]/75 dark:backdrop-blur-xl border-r border-slate-200/60 dark:border-white/10 font-sans select-none sidebar-pane">
       <div className="p-4 border-b border-slate-200/50 dark:border-white/10 shrink-0">
         <button
           onClick={handleStartNewChat}
@@ -759,14 +759,14 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
               }}
               className={`group relative flex items-center gap-3 px-3 py-3 rounded-2xl cursor-pointer transition-all border ${
                 isActive
-                  ? 'bg-white dark:bg-[#1e1e1e] border-slate-200/80 dark:border-[#2f2f2f] shadow-sm text-slate-900 dark:text-[#EDEDED] font-semibold'
-                  : 'bg-transparent border-transparent text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-slate-800 dark:hover:text-[#EDEDED]'
+                  ? 'bg-white dark:bg-[#1e1e1e] border-slate-200/80 dark:border-[#2f2f2f] shadow-sm text-slate-900 dark:text-[#ecefe6] font-semibold'
+                  : 'bg-transparent border-transparent text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-slate-800 dark:hover:text-[#ecefe6]'
               }`}
             >
               <div className={`p-2 rounded-xl shrink-0 transition-colors ${
                 isActive 
                   ? 'bg-brand-600 text-white shadow-xs' 
-                  : 'bg-slate-100 dark:bg-[#202020] text-slate-500 dark:text-[#8E8E93] group-hover:text-brand-600 dark:group-hover:text-[#EDEDED]'
+                  : 'bg-slate-100 dark:bg-[#1b2622] text-slate-500 dark:text-[#8E8E93] group-hover:text-brand-600 dark:group-hover:text-[#ecefe6]'
               }`}>
                 <MessageSquare className="w-3.5 h-3.5" />
               </div>
@@ -793,7 +793,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
         })}
       </div>
 
-      <div className="p-4 border-t border-slate-200/50 dark:border-white/10 shrink-0 bg-slate-100/40 dark:bg-[#141414] text-[11px] text-slate-400 dark:text-[#8E8E93] flex items-center justify-between">
+      <div className="p-4 border-t border-slate-200/50 dark:border-white/10 shrink-0 bg-slate-100/40 dark:bg-[#111a17] text-[11px] text-slate-400 dark:text-[#8E8E93] flex items-center justify-between">
         <span>Continuous Auto-Save</span>
         <span className="font-bold text-slate-500 dark:text-[#D1D1D6]">Edu AI Core</span>
       </div>
@@ -801,7 +801,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
   );
 
   return (
-    <div className="flex h-full w-full bg-slate-50 dark:bg-[#121212] relative overflow-hidden font-sans main-canvas-bg">
+    <div className="flex h-full w-full bg-slate-50 dark:bg-[#0f1714] relative overflow-hidden font-sans main-canvas-bg">
       
       {/* Desktop Sidebar Panel */}
       <div 
@@ -830,7 +830,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
               animate={{ translateX: '0%' }}
               exit={{ translateX: '-100%' }}
               transition={{ type: 'tween', duration: 0.25 }}
-              className="md:hidden fixed top-0 bottom-0 left-0 w-72 h-full bg-white dark:bg-[#161616]/85 dark:backdrop-blur-2xl z-50 shadow-2xl border-r border-slate-200 dark:border-white/10 sidebar-pane"
+              className="md:hidden fixed top-0 bottom-0 left-0 w-72 h-full bg-white dark:bg-[#131d19]/85 dark:backdrop-blur-2xl z-50 shadow-2xl border-r border-slate-200 dark:border-white/10 sidebar-pane"
             >
               <SidebarContent />
             </motion.div>
@@ -839,7 +839,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
       </AnimatePresence>
 
       {/* Main Study Companion Panel - Cool, Smooth & Modern Box */}
-      <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#121212] relative overflow-hidden main-canvas-bg">
+      <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#0f1714] relative overflow-hidden main-canvas-bg">
 
         {/* Message Container Scroller */}
         <div className="flex-1 overflow-y-auto pt-6 pb-48 px-4 md:px-10 scroll-smooth relative">
@@ -854,10 +854,10 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                 </div>
 
                 <div className="text-center max-w-md space-y-1.5">
-                  <h3 className="text-xl font-bold font-display text-slate-900 dark:text-[#EDEDED]">
+                  <h3 className="text-xl font-bold font-display text-slate-900 dark:text-[#ecefe6]">
                     What would you like to master today?
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-[#A0A0A0] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-[#a7b0a6] leading-relaxed">
                     Ask any question, derive mathematical formulas with LaTeX, or select an interactive starter below:
                   </p>
                 </div>
@@ -870,17 +870,17 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                       whileHover={{ scale: 1.02, y: -2 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => handleSelectStarterPrompt(item.prompt)}
-                      className="text-left p-4 rounded-2xl bg-white dark:bg-[#181818] border border-slate-200/80 dark:border-[#282828] hover:border-brand-400 dark:hover:border-white/20 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between cursor-pointer"
+                      className="text-left p-4 rounded-2xl bg-white dark:bg-[#151f1b] border border-slate-200/80 dark:border-[#25312c] hover:border-brand-400 dark:hover:border-white/20 shadow-xs hover:shadow-md transition-all group flex flex-col justify-between cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 mb-2">
-                        <div className="p-2 rounded-xl bg-slate-50 dark:bg-[#222222] group-hover:bg-brand-50 dark:group-hover:bg-brand-950/60 transition-colors">
+                        <div className="p-2 rounded-xl bg-slate-50 dark:bg-[#1e2924] group-hover:bg-brand-50 dark:group-hover:bg-brand-950/60 transition-colors">
                           {item.icon}
                         </div>
-                        <h4 className="text-xs font-bold text-slate-800 dark:text-[#EDEDED] group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <h4 className="text-xs font-bold text-slate-800 dark:text-[#ecefe6] group-hover:text-brand-600 dark:group-hover:text-indigo-400 transition-colors">
                           {item.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-slate-500 dark:text-[#A0A0A0] leading-relaxed">
+                      <p className="text-[11px] text-slate-500 dark:text-[#a7b0a6] leading-relaxed">
                         {item.desc}
                       </p>
                     </motion.button>
@@ -910,8 +910,8 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                       </div>
 
                       {/* AI Message Card */}
-                      <div className="flex-1 min-w-0 bg-white dark:bg-[#181818] rounded-3xl p-5 sm:p-6 border border-slate-200/70 dark:border-[#282828] shadow-xs space-y-3">
-                        <div className="gemini-markdown text-slate-800 dark:text-[#EDEDED] text-[14.5px] sm:text-[15px] leading-relaxed select-text overflow-x-auto">
+                      <div className="flex-1 min-w-0 bg-white dark:bg-[#151f1b] rounded-3xl p-5 sm:p-6 border border-slate-200/70 dark:border-[#25312c] shadow-xs space-y-3">
+                        <div className="gemini-markdown text-slate-800 dark:text-[#ecefe6] text-[14.5px] sm:text-[15px] leading-relaxed select-text overflow-x-auto">
                           <ReactMarkdown 
                             remarkPlugins={[remarkMath]}
                             rehypePlugins={[rehypeKatex]}
@@ -925,7 +925,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                           <div className="flex items-center gap-1.5">
                             <button
                               onClick={() => handleCopyMessage(msg.id, msg.content)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-[#222222] text-slate-500 dark:text-[#A0A0A0] hover:text-slate-800 dark:hover:text-[#EDEDED] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg hover:bg-slate-100 dark:hover:bg-[#1e2924] text-slate-500 dark:text-[#a7b0a6] hover:text-slate-800 dark:hover:text-[#ecefe6] transition-colors cursor-pointer"
                               title="Copy response to clipboard"
                             >
                               {copiedMsgId === msg.id ? (
@@ -946,7 +946,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                               className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-colors cursor-pointer ${
                                 speakingMsgId === msg.id
                                   ? 'bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 font-bold'
-                                  : 'hover:bg-slate-100 dark:hover:bg-[#222222] text-slate-500 dark:text-[#A0A0A0] hover:text-slate-800 dark:hover:text-[#EDEDED]'
+                                  : 'hover:bg-slate-100 dark:hover:bg-[#1e2924] text-slate-500 dark:text-[#a7b0a6] hover:text-slate-800 dark:hover:text-[#ecefe6]'
                               }`}
                               title={speakingMsgId === msg.id ? "Stop voice playback" : "Listen with speech audio"}
                             >
@@ -985,7 +985,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                 <div className="w-8 h-8 rounded-2xl bg-gradient-to-br from-brand-600 to-indigo-600 flex items-center justify-center shrink-0 text-white shadow-sm animate-pulse mt-1">
                   <AstroidIcon className="w-4 h-4" />
                 </div>
-                <div className="bg-white dark:bg-[#181818] rounded-2xl px-5 py-4 border border-slate-200/70 dark:border-[#282828] shadow-xs flex items-center gap-2.5">
+                <div className="bg-white dark:bg-[#151f1b] rounded-2xl px-5 py-4 border border-slate-200/70 dark:border-[#25312c] shadow-xs flex items-center gap-2.5">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-brand-500 animate-bounce" style={{ animationDelay: '0ms' }} />
                     <span className="w-2 h-2 rounded-full bg-indigo-500 animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -1003,7 +1003,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
         </div>
 
         {/* Floating Controls & Input Dock */}
-        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-slate-50 via-slate-50/95 to-transparent dark:from-[#121212] dark:via-[#121212]/95 pt-8 pb-5 px-3 sm:px-6 z-20 pointer-events-none">
+        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-slate-50 via-slate-50/95 to-transparent dark:from-[#0f1714] dark:via-[#0f1714]/95 pt-8 pb-5 px-3 sm:px-6 z-20 pointer-events-none">
           <div className="max-w-3xl mx-auto flex flex-col items-center pointer-events-auto space-y-2.5">
             
             {/* Quick Prompt Helper Chips */}
@@ -1013,7 +1013,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                   key={idx}
                   type="button"
                   onClick={() => handleSelectStarterPrompt(chip.prompt)}
-                  className="whitespace-nowrap px-3 py-1 text-[11px] font-semibold bg-white/90 dark:bg-[#181818] hover:bg-brand-50 dark:hover:bg-[#242424] hover:text-brand-700 dark:hover:text-[#EDEDED] text-slate-600 dark:text-[#D1D1D6] rounded-full border border-slate-200/80 dark:border-[#282828] shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
+                  className="whitespace-nowrap px-3 py-1 text-[11px] font-semibold bg-white/90 dark:bg-[#151f1b] hover:bg-brand-50 dark:hover:bg-[#202c27] hover:text-brand-700 dark:hover:text-[#ecefe6] text-slate-600 dark:text-[#D1D1D6] rounded-full border border-slate-200/80 dark:border-[#25312c] shadow-xs transition-all active:scale-95 cursor-pointer shrink-0"
                 >
                   {chip.label}
                 </button>
@@ -1023,7 +1023,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
             {/* Input Capsule Box - Sleek Manus AI / Cursor style messaging bar */}
             <form 
               onSubmit={(e) => handleSubmit(e)}
-              className="relative flex flex-col w-full bg-white dark:bg-[#181818] border border-slate-200/90 dark:border-[#282828] shadow-xl shadow-slate-200/50 dark:shadow-black/60 rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 focus-within:border-brand-500 dark:focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all backdrop-blur-xl"
+              className="relative flex flex-col w-full bg-white dark:bg-[#151f1b] border border-slate-200/90 dark:border-[#25312c] shadow-xl shadow-slate-200/50 dark:shadow-black/60 rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 focus-within:border-brand-500 dark:focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all backdrop-blur-xl"
             >
               {/* Hidden File Input for Plus button */}
               <input
@@ -1062,19 +1062,19 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={isListening ? "Listening... speak now" : "Ask Sage AI about concepts, formulas, book summaries..."}
-                  className="w-full bg-transparent border-none focus:ring-0 focus:outline-none p-1 text-slate-900 dark:text-[#EDEDED] placeholder:text-slate-400 dark:placeholder:text-[#7A7A7A] text-sm font-medium leading-relaxed resize-none min-h-[40px] max-h-[100px] scrollbar-thin transition-[height] duration-75 block"
+                  className="w-full bg-transparent border-none focus:ring-0 focus:outline-none p-1 text-slate-900 dark:text-[#ecefe6] placeholder:text-slate-400 dark:placeholder:text-[#7A7A7A] text-sm font-medium leading-relaxed resize-none min-h-[40px] max-h-[100px] scrollbar-thin transition-[height] duration-75 block"
                   style={{ maxHeight: '100px' }}
                 />
               </div>
 
               {/* Bottom Action Bar: Plus Attach on Left, Model + Mic + Send on Right */}
-              <div className="flex items-center justify-between pt-1.5 px-0.5 mt-0.5 border-t border-slate-100/80 dark:border-[#282828]">
+              <div className="flex items-center justify-between pt-1.5 px-0.5 mt-0.5 border-t border-slate-100/80 dark:border-[#25312c]">
                 {/* Plus icon on the left for uploading a file */}
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-1.5 text-slate-500 dark:text-[#A0A0A0] hover:text-brand-600 dark:hover:text-[#EDEDED] hover:bg-slate-100 dark:hover:bg-[#222222] rounded-xl transition-all cursor-pointer active:scale-95 text-xs font-medium"
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 sm:px-2.5 sm:py-1.5 text-slate-500 dark:text-[#a7b0a6] hover:text-brand-600 dark:hover:text-[#ecefe6] hover:bg-slate-100 dark:hover:bg-[#1e2924] rounded-xl transition-all cursor-pointer active:scale-95 text-xs font-medium"
                     title="Upload a file or document"
                     aria-label="Upload file"
                   >
@@ -1089,7 +1089,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                   <select
                     value={provider}
                     onChange={(e) => setProvider(e.target.value as 'gemini' | 'anthropic')}
-                    className="text-[11px] font-semibold bg-slate-100 dark:bg-[#202020] text-slate-600 dark:text-[#EDEDED] rounded-xl px-2.5 py-1.5 outline-none border border-transparent dark:border-[#282828] hover:border-slate-200 dark:hover:border-white/20 cursor-pointer transition-colors"
+                    className="text-[11px] font-semibold bg-slate-100 dark:bg-[#1b2622] text-slate-600 dark:text-[#ecefe6] rounded-xl px-2.5 py-1.5 outline-none border border-transparent dark:border-[#25312c] hover:border-slate-200 dark:hover:border-white/20 cursor-pointer transition-colors"
                     title="Choose AI Model"
                   >
                     <option value="gemini">Gemini 3.6 Flash</option>
@@ -1103,7 +1103,7 @@ export function AiTutor({ user, isSidebarOpen, onToggleSidebar, onSidebarStateCh
                     className={`p-1.5 sm:p-2 rounded-xl transition-all cursor-pointer shrink-0 ${
                       isListening
                         ? 'bg-rose-500 text-white animate-pulse shadow-md shadow-rose-500/30 ring-2 ring-rose-400/50'
-                        : 'text-slate-500 dark:text-[#A0A0A0] hover:text-brand-600 dark:hover:text-[#EDEDED] hover:bg-slate-100 dark:hover:bg-[#222222] active:scale-95'
+                        : 'text-slate-500 dark:text-[#a7b0a6] hover:text-brand-600 dark:hover:text-[#ecefe6] hover:bg-slate-100 dark:hover:bg-[#1e2924] active:scale-95'
                     }`}
                     title={isListening ? "Listening... click to stop recording" : "Voice input (Speech to text)"}
                     aria-label={isListening ? "Stop voice input" : "Start voice input"}

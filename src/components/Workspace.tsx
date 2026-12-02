@@ -121,7 +121,7 @@ export function Workspace() {
     const newFolder: WorkspaceFolder = {
       id: crypto.randomUUID(),
       name: newFolderName.trim(),
-      color: '#6366f1',
+      color: '#4066c8',
       created_at: new Date().toISOString()
     };
 
@@ -133,7 +133,7 @@ export function Workspace() {
           const { data, error } = await supabase.from('workspace_folders').insert({
             user_id: user.id,
             name: newFolderName.trim(),
-            color: '#6366f1'
+            color: '#4066c8'
           }).select().single();
 
           if (!error && data) {

@@ -113,15 +113,15 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
   return (
     <div className="p-4 sm:p-8 max-w-4xl mx-auto space-y-6 sm:space-y-8">
       <div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#EDEDED] tracking-tight mb-2">Settings</h2>
-        <p className="text-slate-500 dark:text-[#A0A0A0]">Manage your account, preferences, and reading environment.</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#ecefe6] tracking-tight mb-2">Settings</h2>
+        <p className="text-slate-500 dark:text-[#a7b0a6]">Manage your account, preferences, and reading environment.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {/* Settings Left Pane - Semi-transparent dark overlay pane */}
-        <div className="md:col-span-1 space-y-4 bg-slate-50/60 dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl p-4 border border-slate-200/60 dark:border-white/10 shadow-sm settings-pane">
+        <div className="md:col-span-1 space-y-4 bg-slate-50/60 dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl p-4 border border-slate-200/60 dark:border-white/10 shadow-sm settings-pane">
           <div className="space-y-1">
-            <div className="text-[10px] font-bold text-slate-400 dark:text-[#A0A0A0] uppercase tracking-wider px-3 pb-1 flex items-center justify-between">
+            <div className="text-[10px] font-bold text-slate-400 dark:text-[#a7b0a6] uppercase tracking-wider px-3 pb-1 flex items-center justify-between">
               <span>Preferences</span>
               {activeTab === 'notifications' && (
                 <span className="text-[10px] font-medium normal-case text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
@@ -131,13 +131,13 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
             </div>
             <button 
               onClick={() => setActiveTab('appearance')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'appearance' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'appearance' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <Monitor className="w-4 h-4" /> Appearance
             </button>
             <button 
               onClick={() => setActiveTab('notifications')}
-              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${activeTab === 'notifications' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold shadow-xs' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${activeTab === 'notifications' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold shadow-xs' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <div className="flex items-center gap-3">
                 <Bell className={`w-4 h-4 ${activeTab === 'notifications' ? 'text-indigo-600 dark:text-indigo-400' : ''}`} />
@@ -149,31 +149,31 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
             </button>
             <button 
               onClick={() => setActiveTab('privacy')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'privacy' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'privacy' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <Shield className="w-4 h-4" /> Privacy & Security
             </button>
             <button 
               onClick={() => setActiveTab('offline')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'offline' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'offline' ? 'bg-slate-100 dark:bg-indigo-500/15 text-slate-900 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <HardDrive className="w-4 h-4" /> Offline & Sync
             </button>
           </div>
 
           <div className="space-y-1 pt-3 border-t border-slate-200 dark:border-white/10">
-            <div className="text-[10px] font-bold text-slate-400 dark:text-[#A0A0A0] uppercase tracking-wider px-3 pb-1">
+            <div className="text-[10px] font-bold text-slate-400 dark:text-[#a7b0a6] uppercase tracking-wider px-3 pb-1">
               Help & Platform
             </div>
             <button 
               onClick={() => setActiveTab('support')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'support' ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'support' ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <LifeBuoy className="w-4 h-4 text-indigo-400" /> Support & Help
             </button>
             <button 
               onClick={() => setActiveTab('developer')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'developer' ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-[#EDEDED] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#A0A0A0] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#EDEDED]'}`}
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === 'developer' ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-[#ecefe6] dark:border dark:border-indigo-500/30 font-semibold' : 'text-slate-600 dark:text-[#a7b0a6] hover:bg-slate-50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-[#ecefe6]'}`}
             >
               <Code className="w-4 h-4 text-purple-400" /> Developer & Architect
             </button>
@@ -183,49 +183,49 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
         <div className="md:col-span-2 space-y-6">
           {activeTab === 'appearance' && (
             <>
-              <div className="bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] settings-overlay-card">
-                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mb-2">Theme & Appearance</h3>
-                 <p className="text-xs text-slate-500 dark:text-[#A0A0A0] mb-4">Choose your preferred reading and interface mode. Dark theme uses obsidian deep gray #121212 canvas with semi-transparent overlay panes.</p>
+              <div className="bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] settings-overlay-card">
+                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mb-2">Theme & Appearance</h3>
+                 <p className="text-xs text-slate-500 dark:text-[#a7b0a6] mb-4">Choose your preferred reading and interface mode. Dark theme uses obsidian deep gray #0f1714 canvas with semi-transparent overlay panes.</p>
                  <div className="grid grid-cols-3 gap-4">
                    <button 
                      onClick={() => setTheme('light')}
                      className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-colors cursor-pointer ${theme === 'light' ? 'border-brand-500 bg-brand-50 dark:bg-white/10' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-[#1E1E1E]/60 hover:border-slate-200 dark:hover:border-white/20'}`}
                    >
-                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme === 'light' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'bg-slate-100 dark:bg-[#282828] text-slate-600 dark:text-[#A0A0A0]'}`}><User className="w-4 h-4" /></div>
-                     <span className={`text-sm font-medium ${theme === 'light' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#EDEDED]'}`}>Light</span>
+                     <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme === 'light' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'bg-slate-100 dark:bg-[#25312c] text-slate-600 dark:text-[#a7b0a6]'}`}><User className="w-4 h-4" /></div>
+                     <span className={`text-sm font-medium ${theme === 'light' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#ecefe6]'}`}>Light</span>
                    </button>
                    <button 
                      onClick={() => setTheme('dark')}
                      className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-colors cursor-pointer ${theme === 'dark' ? 'border-brand-500 bg-brand-50 dark:bg-white/10' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-[#1E1E1E]/60 hover:border-slate-200 dark:hover:border-white/20'}`}
                    >
                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${theme === 'dark' ? 'bg-slate-900 text-white' : 'bg-slate-800 text-white'}`}><Moon className="w-4 h-4" /></div>
-                     <span className={`text-sm font-medium ${theme === 'dark' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#EDEDED]'}`}>Deep Gray #121212</span>
+                     <span className={`text-sm font-medium ${theme === 'dark' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#ecefe6]'}`}>Deep Gray #0f1714</span>
                    </button>
                    <button 
                      onClick={() => setTheme('system')}
                      className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-colors cursor-pointer ${theme === 'system' ? 'border-brand-500 bg-brand-50 dark:bg-white/10' : 'border-slate-100 dark:border-white/10 bg-white dark:bg-[#1E1E1E]/60 hover:border-slate-200 dark:hover:border-white/20'}`}
                    >
-                     <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-[#282828] flex items-center justify-center text-slate-600 dark:text-[#A0A0A0] shrink-0"><Smartphone className="w-4 h-4" /></div>
-                     <span className={`text-sm font-medium ${theme === 'system' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#EDEDED]'}`}>System</span>
+                     <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-[#25312c] flex items-center justify-center text-slate-600 dark:text-[#a7b0a6] shrink-0"><Smartphone className="w-4 h-4" /></div>
+                     <span className={`text-sm font-medium ${theme === 'system' ? 'text-brand-700 dark:text-brand-300' : 'text-slate-700 dark:text-[#ecefe6]'}`}>System</span>
                    </button>
                  </div>
               </div>
 
-              <div className="bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] settings-overlay-card">
-                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mb-4">Reading Preferences</h3>
+              <div className="bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] settings-overlay-card">
+                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mb-4">Reading Preferences</h3>
                  <div className="space-y-4">
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
                       <div className="flex items-center gap-3">
                         <Type className="w-5 h-5 text-slate-400 dark:text-[#8E8E93]" />
                         <div>
-                          <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Font Size</div>
-                          <div className="text-sm text-slate-500 dark:text-[#A0A0A0]">Adjust the default text size for the reader</div>
+                          <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Font Size</div>
+                          <div className="text-sm text-slate-500 dark:text-[#a7b0a6]">Adjust the default text size for the reader</div>
                         </div>
                       </div>
                       <select 
                         value={fontSize} 
                         onChange={(e) => setFontSize(e.target.value)}
-                        className="bg-slate-50 dark:bg-[#202020] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-[#EDEDED] outline-none focus:border-brand-500"
+                        className="bg-slate-50 dark:bg-[#1b2622] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 dark:text-[#ecefe6] outline-none focus:border-brand-500"
                       >
                         <option>Small</option>
                         <option>Medium</option>
@@ -239,10 +239,10 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
           )}
 
           {activeTab === 'notifications' && (
-            <div className="bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-6 settings-overlay-card">
+            <div className="bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-6 settings-overlay-card">
                <div>
-                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">Notification Channels & Categories</h3>
-                 <p className="text-xs text-slate-500 dark:text-[#A0A0A0] mt-1">Configure which alerts you receive across your Edu AI study sessions.</p>
+                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">Notification Channels & Categories</h3>
+                 <p className="text-xs text-slate-500 dark:text-[#a7b0a6] mt-1">Configure which alerts you receive across your Edu AI study sessions.</p>
                </div>
 
                <div className="space-y-3">
@@ -256,8 +256,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                  ].map((item) => (
                    <div key={item.key} className="flex items-start justify-between p-4 border border-slate-100 dark:border-white/5 rounded-xl hover:bg-slate-50/70 dark:hover:bg-white/5 transition-colors">
                       <div className="pr-4">
-                        <div className="font-semibold text-sm text-slate-900 dark:text-[#EDEDED]">{item.title}</div>
-                        <div className="text-xs text-slate-500 dark:text-[#A0A0A0] mt-0.5 leading-relaxed">{item.desc}</div>
+                        <div className="font-semibold text-sm text-slate-900 dark:text-[#ecefe6]">{item.title}</div>
+                        <div className="text-xs text-slate-500 dark:text-[#a7b0a6] mt-0.5 leading-relaxed">{item.desc}</div>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer mt-1 shrink-0">
                         <input 
@@ -266,7 +266,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={notifications[item.key as keyof typeof notifications] ?? item.defaultVal}
                           onChange={() => toggleNotification(item.key as keyof typeof notifications)}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                  ))}
@@ -275,23 +275,23 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
           )}
 
           {activeTab === 'privacy' && (
-            <div className="bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-8 settings-overlay-card">
+            <div className="bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-8 settings-overlay-card">
                <div>
-                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mb-4">Security</h3>
+                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mb-4">Security</h3>
                  <div className="space-y-4">
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
                       <div>
-                        <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Change Password</div>
-                        <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">Update your password to keep your account secure</div>
+                        <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Change Password</div>
+                        <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">Update your password to keep your account secure</div>
                       </div>
-                      <button className="px-4 py-2 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 rounded-lg text-sm font-medium text-slate-700 dark:text-[#EDEDED] transition-colors">
+                      <button className="px-4 py-2 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10 rounded-lg text-sm font-medium text-slate-700 dark:text-[#ecefe6] transition-colors">
                         Update
                       </button>
                    </div>
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
                       <div>
-                        <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Two-Factor Authentication</div>
-                        <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">Add an extra layer of security to your account</div>
+                        <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Two-Factor Authentication</div>
+                        <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">Add an extra layer of security to your account</div>
                       </div>
                       <button className="px-4 py-2 bg-slate-900 dark:bg-indigo-600/80 hover:bg-slate-800 dark:hover:bg-indigo-600 text-white rounded-lg text-sm font-medium transition-colors">
                         Enable
@@ -301,12 +301,12 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                </div>
                
                 <div>
-                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mb-4">Privacy</h3>
+                 <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mb-4">Privacy</h3>
                  <div className="space-y-4">
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
                       <div>
-                        <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Public Profile</div>
-                        <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">Allow other members to see your reading progress</div>
+                        <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Public Profile</div>
+                        <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">Allow other members to see your reading progress</div>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer shrink-0">
                         <input 
@@ -315,13 +315,13 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={privacy.public}
                           onChange={() => togglePrivacy('public')}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
                       <div>
-                        <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Data Sharing for AI Insights</div>
-                        <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">Allow AI models to learn from your study patterns</div>
+                        <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Data Sharing for AI Insights</div>
+                        <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">Allow AI models to learn from your study patterns</div>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer shrink-0">
                         <input 
@@ -330,7 +330,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={privacy.data}
                           onChange={() => togglePrivacy('data')}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                  </div>
@@ -349,10 +349,10 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
           )}
 
           {activeTab === 'offline' && (
-            <div className="bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-6 settings-overlay-card">
+            <div className="bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl rounded-2xl border border-slate-200 dark:border-white/10 p-6 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] space-y-6 settings-overlay-card">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-[#EDEDED] mb-1">Offline Reading & IndexedDB Layer</h3>
-                <p className="text-sm text-slate-500 dark:text-[#A0A0A0]">Fast local database storage for book content, PDF documents, reading progress, and annotations.</p>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-[#ecefe6] mb-1">Offline Reading & IndexedDB Layer</h3>
+                <p className="text-sm text-slate-500 dark:text-[#a7b0a6]">Fast local database storage for book content, PDF documents, reading progress, and annotations.</p>
               </div>
 
               {/* Main Stat Grid */}
@@ -362,8 +362,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-500 dark:text-[#A0A0A0] uppercase tracking-wider font-semibold">Cached Books</div>
-                    <div className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">{storageStats.count} {storageStats.count === 1 ? 'Book' : 'Books'}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-[#a7b0a6] uppercase tracking-wider font-semibold">Cached Books</div>
+                    <div className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">{storageStats.count} {storageStats.count === 1 ? 'Book' : 'Books'}</div>
                   </div>
                 </div>
 
@@ -372,8 +372,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                     <Database className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-500 dark:text-[#A0A0A0] uppercase tracking-wider font-semibold">IndexedDB Data</div>
-                    <div className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">{storageStats.formattedSize}</div>
+                    <div className="text-[10px] text-slate-500 dark:text-[#a7b0a6] uppercase tracking-wider font-semibold">IndexedDB Data</div>
+                    <div className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">{storageStats.formattedSize}</div>
                   </div>
                 </div>
 
@@ -382,8 +382,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                     <Layers className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-500 dark:text-[#A0A0A0] uppercase tracking-wider font-semibold">Progress Records</div>
-                    <div className="text-lg font-bold text-slate-900 dark:text-[#EDEDED]">{storageStats.progressCount ?? 0} Tracked</div>
+                    <div className="text-[10px] text-slate-500 dark:text-[#a7b0a6] uppercase tracking-wider font-semibold">Progress Records</div>
+                    <div className="text-lg font-bold text-slate-900 dark:text-[#ecefe6]">{storageStats.progressCount ?? 0} Tracked</div>
                   </div>
                 </div>
 
@@ -392,7 +392,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                     {isOnline ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4 text-amber-500" />}
                   </div>
                   <div>
-                    <div className="text-[10px] text-slate-500 dark:text-[#A0A0A0] uppercase tracking-wider font-semibold">Network State</div>
+                    <div className="text-[10px] text-slate-500 dark:text-[#a7b0a6] uppercase tracking-wider font-semibold">Network State</div>
                     <div className={`text-sm font-bold truncate ${isOnline ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}>
                       {isOnline ? 'Online' : 'Offline'}
                     </div>
@@ -405,39 +405,39 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                    <span className="text-xs font-bold text-slate-800 dark:text-[#EDEDED] uppercase tracking-wider">IndexedDB Architecture (v2 Active)</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-[#ecefe6] uppercase tracking-wider">IndexedDB Architecture (v2 Active)</span>
                   </div>
                   {storageStats.quotaUsagePercent !== undefined && (
-                    <span className="text-xs text-slate-500 dark:text-[#A0A0A0] font-medium">
+                    <span className="text-xs text-slate-500 dark:text-[#a7b0a6] font-medium">
                       Browser Storage Used: {storageStats.quotaUsagePercent}%
                     </span>
                   )}
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                  <div className="bg-white dark:bg-[#1a1a1a] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
-                    <div className="text-xs text-slate-500 dark:text-[#A0A0A0] flex items-center justify-center gap-1">
+                  <div className="bg-white dark:bg-[#17211d] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
+                    <div className="text-xs text-slate-500 dark:text-[#a7b0a6] flex items-center justify-center gap-1">
                       <BookOpen className="w-3 h-3 text-brand-600 dark:text-indigo-400" /> Books & Blobs
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-[#EDEDED] mt-1">{storageStats.count} stored</div>
+                    <div className="text-sm font-bold text-slate-800 dark:text-[#ecefe6] mt-1">{storageStats.count} stored</div>
                   </div>
-                  <div className="bg-white dark:bg-[#1a1a1a] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
-                    <div className="text-xs text-slate-500 dark:text-[#A0A0A0] flex items-center justify-center gap-1">
+                  <div className="bg-white dark:bg-[#17211d] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
+                    <div className="text-xs text-slate-500 dark:text-[#a7b0a6] flex items-center justify-center gap-1">
                       <Layers className="w-3 h-3 text-indigo-600 dark:text-indigo-400" /> Book Content
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-[#EDEDED] mt-1">{storageStats.contentCount ?? 0} cached</div>
+                    <div className="text-sm font-bold text-slate-800 dark:text-[#ecefe6] mt-1">{storageStats.contentCount ?? 0} cached</div>
                   </div>
-                  <div className="bg-white dark:bg-[#1a1a1a] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
-                    <div className="text-xs text-slate-500 dark:text-[#A0A0A0] flex items-center justify-center gap-1">
+                  <div className="bg-white dark:bg-[#17211d] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
+                    <div className="text-xs text-slate-500 dark:text-[#a7b0a6] flex items-center justify-center gap-1">
                       <Highlighter className="w-3 h-3 text-amber-600 dark:text-amber-400" /> Highlights
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-[#EDEDED] mt-1">{storageStats.highlightsCount ?? 0} notes</div>
+                    <div className="text-sm font-bold text-slate-800 dark:text-[#ecefe6] mt-1">{storageStats.highlightsCount ?? 0} notes</div>
                   </div>
-                  <div className="bg-white dark:bg-[#1a1a1a] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
-                    <div className="text-xs text-slate-500 dark:text-[#A0A0A0] flex items-center justify-center gap-1">
+                  <div className="bg-white dark:bg-[#17211d] p-2.5 rounded-lg border border-slate-200/60 dark:border-white/10 shadow-2xs">
+                    <div className="text-xs text-slate-500 dark:text-[#a7b0a6] flex items-center justify-center gap-1">
                       <Bookmark className="w-3 h-3 text-rose-600 dark:text-rose-400" /> Bookmarks
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-[#EDEDED] mt-1">{storageStats.bookmarksCount ?? 0} saved</div>
+                    <div className="text-sm font-bold text-slate-800 dark:text-[#ecefe6] mt-1">{storageStats.bookmarksCount ?? 0} saved</div>
                   </div>
                 </div>
               </div>
@@ -445,7 +445,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
               {/* Cached Books List */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-[#EDEDED]">Downloaded Books on this Device</h4>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-[#ecefe6]">Downloaded Books on this Device</h4>
                   <button
                     onClick={async () => {
                       const books = await getAllCachedBooks();
@@ -460,11 +460,11 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                 {isLoadingBooks ? (
                   <div className="py-6 text-center text-xs text-slate-400">Loading cached books...</div>
                 ) : cachedBooksList.length === 0 ? (
-                  <div className="py-6 px-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-dashed border-slate-200 dark:border-white/10 text-center text-xs text-slate-500 dark:text-[#A0A0A0]">
+                  <div className="py-6 px-4 bg-slate-50 dark:bg-white/5 rounded-xl border border-dashed border-slate-200 dark:border-white/10 text-center text-xs text-slate-500 dark:text-[#a7b0a6]">
                     No books downloaded for offline use yet. Click the Download icon on any book card in your Library to cache it locally in IndexedDB.
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100 dark:divide-white/5 border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#161616]/75">
+                  <div className="divide-y divide-slate-100 dark:divide-white/5 border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#131d19]/75">
                     {cachedBooksList.map(book => (
                       <div key={book.id} className="p-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                         <div className="flex items-center gap-3 min-w-0">
@@ -476,8 +476,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                             </div>
                           )}
                           <div className="min-w-0">
-                            <div className="text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">{book.title}</div>
-                            <div className="text-xs text-slate-500 dark:text-[#A0A0A0] truncate">{book.author} • {book.category}</div>
+                            <div className="text-sm font-bold text-slate-900 dark:text-[#ecefe6] truncate">{book.title}</div>
+                            <div className="text-xs text-slate-500 dark:text-[#a7b0a6] truncate">{book.author} • {book.category}</div>
                             <div className="flex items-center gap-2 mt-1">
                               <span className="inline-block px-1.5 py-0.5 rounded bg-brand-50 dark:bg-indigo-500/20 text-brand-700 dark:text-indigo-300 text-[10px] font-semibold">
                                 {book.fileSizeFormatted || 'Cached'}
@@ -510,8 +510,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                   <div>
-                    <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Purge Local IndexedDB Database</div>
-                    <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">Clears all downloaded books, cached text content, and resets offline storage.</div>
+                    <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Purge Local IndexedDB Database</div>
+                    <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">Clears all downloaded books, cached text content, and resets offline storage.</div>
                   </div>
                   <button
                     onClick={async () => {
@@ -529,8 +529,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
 
                 <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                   <div>
-                    <div className="font-medium text-slate-900 dark:text-[#EDEDED]">Sync Offline Progress & Notes</div>
-                    <div className="text-sm text-slate-500 dark:text-[#A0A0A0] mt-0.5">
+                    <div className="font-medium text-slate-900 dark:text-[#ecefe6]">Sync Offline Progress & Notes</div>
+                    <div className="text-sm text-slate-500 dark:text-[#a7b0a6] mt-0.5">
                       {lastSyncResult ? `Last synced ${lastSyncResult.count} items` : 'Synchronizes reading bookmarks, highlights, and page positions'}
                     </div>
                   </div>
@@ -581,8 +581,8 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
 
           {/* Helpful Navigation Footer for preferences */}
           {['appearance', 'notifications', 'privacy', 'offline'].includes(activeTab) && (
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#161616]/75 dark:backdrop-blur-xl border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-2xs settings-overlay-card">
-              <div className="text-slate-500 dark:text-[#A0A0A0] text-center sm:text-left">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#131d19]/75 dark:backdrop-blur-xl border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-2xs settings-overlay-card">
+              <div className="text-slate-500 dark:text-[#a7b0a6] text-center sm:text-left">
                 Need assistance with your account or curious about the project architect?
               </div>
               <div className="flex items-center gap-2 shrink-0">
