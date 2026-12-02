@@ -214,7 +214,7 @@ export function DailyReadingGoalCard() {
               className={`h-full rounded-full transition-all duration-500 ${
                 isCompleted
                   ? 'bg-gradient-to-r from-emerald-500 to-teal-500 shadow-sm shadow-emerald-500/40'
-                  : 'bg-gradient-to-r from-brand-500 dark:from-[#8a70d6] to-indigo-600 dark:to-[#7b5ecc]'
+                  : 'bg-gradient-to-r from-brand-500 dark:from-[#6385db] to-indigo-600 dark:to-[#3d60c2]'
               }`}
               initial={{ width: 0 }}
               animate={{ width: `${percentage}%` }}

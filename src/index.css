@@ -1,31 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+@import "@fontsource-variable/literata";
+@import "@fontsource-variable/literata/wght-italic.css";
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader", "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-500: #8a70d6;
-  --color-brand-600: #7b5ecc;
-  --color-brand-900: #4c1d95;
-  
-  --color-slate-50: #ffffff;
-  --color-slate-100: #f5f5f7;
-  --color-slate-200: #e5e5ea;
-  --color-slate-300: #d1d1d6;
-  --color-slate-400: #8e8e93;
-  --color-slate-500: #636366;
-  --color-slate-600: #48484a;
-  --color-slate-700: #2e2e30;
-  --color-slate-800: #222224;
-  --color-slate-900: #18181a;
-  --color-slate-950: #121212;
+  /* Typefaces: Atkinson Hyperlegible Next for interface text (made for legibility),
+     Literata for headings and book text (made for reading on screens). */
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata Variable", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Literata Variable", Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Ballpoint blue: the pen every student owns. Brand, links, primary buttons. */
+  --color-brand-50: #eef3fd;
+  --color-brand-100: #dae4f9;
+  --color-brand-200: #b8cbf3;
+  --color-brand-300: #8eaae9;
+  --color-brand-400: #6385db;
+  --color-brand-500: #4066c8;
+  --color-brand-600: #2c4fae;
+  --color-brand-700: #243f8c;
+  --color-brand-800: #1f346f;
+  --color-brand-900: #1c2d59;
+  --color-brand-950: #111b3a;
+
+  /* The older indigo / violet / purple classes used all over the app now mean the
+     same ballpoint blue, so there is one accent instead of three purples. */
+  --color-indigo-50: #eef3fd;
+  --color-indigo-100: #dae4f9;
+  --color-indigo-200: #b8cbf3;
+  --color-indigo-300: #8eaae9;
+  --color-indigo-400: #6385db;
+  --color-indigo-500: #4066c8;
+  --color-indigo-600: #2c4fae;
+  --color-indigo-700: #243f8c;
+  --color-indigo-800: #1f346f;
+  --color-indigo-900: #1c2d59;
+  --color-indigo-950: #111b3a;
+  --color-violet-50: #eef3fd;
+  --color-violet-100: #dae4f9;
+  --color-violet-200: #b8cbf3;
+  --color-violet-300: #8eaae9;
+  --color-violet-400: #6385db;
+  --color-violet-500: #4066c8;
+  --color-violet-600: #2c4fae;
+  --color-violet-700: #243f8c;
+  --color-violet-800: #1f346f;
+  --color-violet-900: #1c2d59;
+  --color-violet-950: #111b3a;
+  --color-purple-50: #eef3fd;
+  --color-purple-100: #dae4f9;
+  --color-purple-200: #b8cbf3;
+  --color-purple-300: #8eaae9;
+  --color-purple-400: #6385db;
+  --color-purple-500: #4066c8;
+  --color-purple-600: #2c4fae;
+  --color-purple-700: #243f8c;
+  --color-purple-800: #1f346f;
+  --color-purple-900: #1c2d59;
+  --color-purple-950: #111b3a;
+
+  /* Cream paper (light steps) and blue-black ink (dark steps). */
+  --color-slate-50: #fbf8f1;
+  --color-slate-100: #f4efe3;
+  --color-slate-200: #e4dccb;
+  --color-slate-300: #cfc6b2;
+  --color-slate-400: #8d8878;
+  --color-slate-500: #666b7a;
+  --color-slate-600: #4a5063;
+  --color-slate-700: #343a4d;
+  --color-slate-800: #252a3b;
+  --color-slate-900: #1a1f2e;
+  --color-slate-950: #12161f;
+
+  /* Calmer corners and shorter, warmer shadows than the stock scale. */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.125rem;
+  --radius-4xl: 1.5rem;
+  --shadow-lg: 0 6px 16px -6px rgb(26 31 46 / 0.14), 0 2px 4px -2px rgb(26 31 46 / 0.08);
+  --shadow-xl: 0 10px 24px -10px rgb(26 31 46 / 0.18), 0 3px 6px -3px rgb(26 31 46 / 0.08);
+  --shadow-2xl: 0 18px 36px -14px rgb(26 31 46 / 0.22), 0 4px 8px -4px rgb(26 31 46 / 0.08);
 }
 
-/* Liquid Glass System Utilities */
+/* Surfaces. (The class names still say "liquid-glass" because components use them;
+   the look is now flat paper with a fine border and a short shadow, no blur.) */
 @keyframes liquid-shimmer {
   0% { transform: translateX(-100%) rotate(25deg); }
   100% { transform: translateX(200%) rotate(25deg); }
@@ -37,65 +97,39 @@
 }
 
 .liquid-glass-dock {
-  background: rgba(244, 246, 252, 0.78);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 
-    0 16px 40px -8px rgba(15, 23, 42, 0.12),
-    0 4px 12px -2px rgba(15, 23, 42, 0.04),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px 0 rgba(148, 163, 184, 0.15);
+  background: #fffdf8;
+  border: 1px solid var(--color-slate-200);
+  box-shadow: 0 10px 26px -12px rgb(26 31 46 / 0.30), 0 2px 4px -2px rgb(26 31 46 / 0.08);
 }
 
 html.dark .liquid-glass-dock {
-  background: rgba(18, 18, 18, 0.88);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 
-    0 20px 48px -8px rgba(0, 0, 0, 0.85),
-    0 4px 16px -2px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.6);
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.8), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
 }
 
 .liquid-glass-pill {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 
-    0 2px 8px 0 rgba(0, 0, 0, 0.06),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1);
+  background: #ffffff;
+  border: 1px solid var(--color-slate-200);
+  box-shadow: 0 1px 2px 0 rgb(26 31 46 / 0.06);
 }
 
 html.dark .liquid-glass-pill {
-  background: rgba(34, 34, 34, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 
-    0 2px 10px 0 rgba(0, 0, 0, 0.5),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.12);
+  background: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
 }
 
 .liquid-glass-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 
-    0 10px 30px -5px rgba(15, 23, 42, 0.06),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  border: 1px solid var(--color-slate-200);
+  box-shadow: 0 1px 2px 0 rgb(26 31 46 / 0.05), 0 6px 14px -8px rgb(26 31 46 / 0.12);
 }
 
 html.dark .liquid-glass-card {
-  background: rgba(24, 24, 24, 0.82);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: #1a1a1a;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 
-    0 12px 36px -6px rgba(0, 0, 0, 0.6),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.6);
 }
 
 .liquid-glass-specular {
@@ -103,32 +137,21 @@ html.dark .liquid-glass-card {
   overflow: hidden;
 }
 
-.liquid-glass-specular::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 45%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
-  pointer-events: none;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
-}
-
+/* The glossy highlight is gone on purpose. */
+.liquid-glass-specular::before,
 html.dark .liquid-glass-specular::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+  content: none;
 }
 
 /* Dark Mode System Rules: Deep Dark Gray #121212 Canvas, Semi-transparent Overlays, Contrast-blocked Cards & Off-whites */
 html.dark {
-  --color-brand-50: #191624;
-  --color-brand-100: #252038;
-  --color-brand-500: #8a70d6; /* Desaturated violet primary */
-  --color-brand-600: #7b5ecc;
-  --color-brand-700: #684db8;
-  --color-brand-900: #3c2a68;
-  
+  --color-brand-50: #101a33;
+  --color-brand-100: #172647;
+  --color-brand-500: #6385db; /* readable on the dark canvas */
+  --color-brand-600: #3d60c2;
+  --color-brand-700: #3252a6;
+  --color-brand-900: #1f3170;
+
   --color-slate-50: #ededed;  /* Primary off-white */
   --color-slate-100: #dedede; /* Secondary off-white */
   --color-slate-200: #c4c4c8; /* Muted off-white */
@@ -156,11 +179,11 @@ html.dark .main-canvas-bg {
 html.dark .sidebar-pane,
 html.dark .settings-pane,
 html.dark .settings-overlay-card {
-  background: rgba(22, 22, 22, 0.75) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  background: #161616 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.6) !important;
 }
 
 html.dark .settings-subcard {
@@ -184,9 +207,9 @@ html.dark .plan-card-completed {
 }
 
 html.dark .plan-card-current {
-  background: #201a2f !important;
-  border: 1px solid rgba(138, 112, 214, 0.5) !important;
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(138, 112, 214, 0.25) !important;
+  background: #131d36 !important;
+  border: 1px solid rgba(99, 133, 219, 0.5) !important;
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 133, 219, 0.25) !important;
 }
 
 html.dark .plan-card-upcoming {
@@ -374,3 +397,41 @@ html.dark #daily-reading-goal-card ::-webkit-scrollbar-thumb {
 
 /* End of index.css */
 
+/* Base: paper page, ink text, readable focus, calm motion. */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.012em;
+  }
+  ::selection {
+    background: #ffe066; /* highlighter yellow */
+    color: #12161f;
+  }
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

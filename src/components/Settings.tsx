@@ -266,7 +266,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={notifications[item.key as keyof typeof notifications] ?? item.defaultVal}
                           onChange={() => toggleNotification(item.key as keyof typeof notifications)}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                  ))}
@@ -315,7 +315,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={privacy.public}
                           onChange={() => togglePrivacy('public')}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                    <div className="flex items-center justify-between p-4 border border-slate-100 dark:border-white/10 rounded-xl bg-slate-50/50 dark:bg-white/5">
@@ -330,7 +330,7 @@ export function Settings({ initialTab = 'appearance', onNavigate, user, onSignOu
                           checked={privacy.data}
                           onChange={() => togglePrivacy('data')}
                         />
-                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#7b5ecc]"></div>
+                        <div className="w-11 h-6 bg-slate-200 dark:bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500 dark:peer-checked:bg-[#3d60c2]"></div>
                       </label>
                    </div>
                  </div>

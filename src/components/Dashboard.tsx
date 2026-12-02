@@ -295,7 +295,7 @@ export function Dashboard({ books, onBookSelect, user, profile, onNavigate }: Da
               {/* Exact user request sentence: "Welcome to Edu AI. You've completed.....modules this week" */}
               <h2 className="text-sm xs:text-base sm:text-lg md:text-xl font-semibold text-slate-900 dark:text-[#EDEDED] flex flex-wrap items-baseline gap-x-2 gap-y-1 leading-snug sm:leading-tight">
                 <span>Welcome to Edu AI.</span>
-                <span className="text-brand-600 dark:text-[#8a70d6] font-bold">
+                <span className="text-brand-600 dark:text-[#6385db] font-bold">
                   You've completed {completedModules} modules this week
                 </span>
                 <span className="text-[11px] sm:text-xs font-normal text-slate-500 dark:text-[#A0A0A0] shrink-0">

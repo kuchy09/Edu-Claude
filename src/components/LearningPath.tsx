@@ -174,7 +174,7 @@ export function LearningPath({ user }: LearningPathProps) {
         <div className="pt-4">
           <div className="w-full h-2 bg-slate-100 dark:bg-[#222222] rounded-full overflow-hidden">
             <div 
-              className="h-full bg-indigo-600 dark:bg-[#8a70d6] rounded-full transition-all duration-500" 
+              className="h-full bg-indigo-600 dark:bg-[#6385db] rounded-full transition-all duration-500" 
               style={{ width: `${progressPercent}%` }}
             />
           </div>

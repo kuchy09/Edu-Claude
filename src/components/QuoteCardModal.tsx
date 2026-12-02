@@ -72,7 +72,7 @@ const THEMES: Record<QuoteThemeId, QuoteThemeConfig> = {
     id: 'aura',
     name: 'Indigo Aura',
     badge: 'Modern',
-    bgGradient: 'from-[#3730A3] via-[#4F46E5] to-[#7C3AED]',
+    bgGradient: 'from-[#1c2d59] via-[#2c4fae] to-[#4066c8]',
     previewBg: 'bg-gradient-to-br from-indigo-900 via-indigo-700 to-purple-800 text-white',
     textColor: 'text-white',
     accentColor: 'text-amber-300',

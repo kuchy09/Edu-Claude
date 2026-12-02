@@ -128,7 +128,7 @@ export function Progress({ user, books }: ProgressProps) {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white dark:bg-[#1a1a1a] p-6 rounded-2xl border border-slate-200 dark:border-[#2a2a2a] shadow-sm contrast-blocked-card plan-card">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-bold text-slate-800 dark:text-[#EDEDED] flex items-center gap-2">
-                <Activity className="w-5 h-5 text-brand-500 dark:text-[#8a70d6]" />
+                <Activity className="w-5 h-5 text-brand-500 dark:text-[#6385db]" />
                 Learning Activity
               </h3>
               <select className="text-sm border-slate-200 dark:border-white/10 rounded-lg text-slate-600 dark:text-[#EDEDED] bg-white dark:bg-[#202020] p-1.5 focus:ring-brand-500 focus:border-brand-500 outline-none">
@@ -145,7 +145,7 @@ export function Progress({ user, books }: ProgressProps) {
                   <div key={day} className="flex flex-col items-center flex-1 gap-2">
                     <div className="w-full bg-slate-100 dark:bg-[#242424] rounded-t-lg relative group h-full flex items-end">
                       <div 
-                        className="w-full bg-brand-500 dark:bg-[#8a70d6] rounded-t-lg transition-all duration-1000" 
+                        className="w-full bg-brand-500 dark:bg-[#6385db] rounded-t-lg transition-all duration-1000" 
                         style={{ height: `${height}%` }}
                       ></div>
                       <div className="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 dark:bg-[#111111] text-white text-xs px-2 py-1 rounded whitespace-nowrap transition-opacity border border-white/10">
@@ -185,7 +185,7 @@ export function Progress({ user, books }: ProgressProps) {
               
               <div className="relative h-2.5 w-full bg-slate-100 dark:bg-[#242424] rounded-full overflow-hidden">
                 <div 
-                  className={`absolute top-0 left-0 h-full rounded-full transition-all duration-1000 ${usagePercent > 90 ? 'bg-red-500' : usagePercent > 75 ? 'bg-amber-400 dark:bg-amber-500' : 'bg-indigo-500 dark:bg-[#8a70d6]'}`}
+                  className={`absolute top-0 left-0 h-full rounded-full transition-all duration-1000 ${usagePercent > 90 ? 'bg-red-500' : usagePercent > 75 ? 'bg-amber-400 dark:bg-amber-500' : 'bg-indigo-500 dark:bg-[#6385db]'}`}
                   style={{ width: `${usagePercent}%` }}
                 ></div>
               </div>
